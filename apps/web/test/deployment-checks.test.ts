@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deploymentProblems, isOnThisMachine } from "@/lib/deployment-checks";
+import { deploymentOrigins, deploymentProblems, isOnThisMachine } from "@/lib/deployment-checks";
 
 const SOUND = {
   NODE_ENV: "production",
@@ -41,5 +41,38 @@ describe("deployment checks", () => {
   it("knows which hosts are this machine", () => {
     for (const u of ["http://localhost:3000", "http://127.0.0.1:3100", "https://radar.localhost"]) expect(isOnThisMachine(u)).toBe(true);
     for (const u of ["https://radar.example.com", "http://192.168.1.10:3000", "not a url"]) expect(isOnThisMachine(u)).toBe(false);
+  });
+});
+
+describe("deployment origins", () => {
+  it("turns Vercel's per-deployment hosts into origins, without duplicates", () => {
+    expect(
+      deploymentOrigins({
+        VERCEL_URL: "opportunity-radar-4gitbh3je-yadhurajsp-2053.vercel.app",
+        VERCEL_BRANCH_URL: "opportunity-radar-git-master-yadhurajsp-2053.vercel.app",
+        VERCEL_PROJECT_PRODUCTION_URL: "opportunity-radar-sigma-neon.vercel.app",
+      }),
+    ).toEqual([
+      "https://opportunity-radar-4gitbh3je-yadhurajsp-2053.vercel.app",
+      "https://opportunity-radar-git-master-yadhurajsp-2053.vercel.app",
+      "https://opportunity-radar-sigma-neon.vercel.app",
+    ]);
+  });
+
+  it("is empty off Vercel, and never invents an origin", () => {
+    expect(deploymentOrigins({})).toEqual([]);
+    expect(deploymentOrigins({ VERCEL_URL: "", VERCEL_BRANCH_URL: undefined })).toEqual([]);
+  });
+
+  it("does not trust every site on the platform", () => {
+    const origins = deploymentOrigins({ VERCEL_URL: "mine.vercel.app" });
+    expect(origins).toEqual(["https://mine.vercel.app"]);
+    expect(origins.some((o) => o.includes("*"))).toBe(false);
+  });
+
+  it("leaves a host that already has a scheme alone, and drops repeats", () => {
+    expect(deploymentOrigins({ VERCEL_URL: "https://a.vercel.app", VERCEL_PROJECT_PRODUCTION_URL: "a.vercel.app" })).toEqual([
+      "https://a.vercel.app",
+    ]);
   });
 });

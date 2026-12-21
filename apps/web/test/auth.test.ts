@@ -133,3 +133,4 @@ describe("password reset", () => {
     await expect(auth.api.resetPassword({ body: { token: "not-a-real-token", newPassword: "another-password-1" } })).rejects.toThrow();
   });
 });
+

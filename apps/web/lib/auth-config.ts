@@ -8,10 +8,25 @@ import type { Mailer } from "./mailer";
 export const PASSWORD_MIN = 10;
 
 /** Builds the auth server. Kept as a factory so tests can point it at a test database. */
-export function createAuth(opts: { db: Database; secret: string; baseURL: string; mailer: Mailer; production: boolean; nextjs?: boolean; signUpPerMinute?: number }) {
+export function createAuth(opts: {
+  db: Database;
+  secret: string;
+  baseURL: string;
+  mailer: Mailer;
+  production: boolean;
+  nextjs?: boolean;
+  signUpPerMinute?: number;
+  /** Extra addresses this site is legitimately reached at, besides baseURL. */
+  extraOrigins?: string[];
+}) {
   return betterAuth({
     secret: opts.secret,
     baseURL: opts.baseURL,
+    // Sign-in, sign-up and password reset are refused from any other origin, which is what stops
+    // another site driving them on a visitor's behalf. baseURL alone is not enough on Vercel:
+    // every deployment also answers on its own generated address, and a request arriving there
+    // is rejected as an invalid origin unless it is named here.
+    trustedOrigins: [opts.baseURL, ...(opts.extraOrigins ?? [])].filter(Boolean),
     database: drizzleAdapter(opts.db, {
       provider: "pg",
       schema: {

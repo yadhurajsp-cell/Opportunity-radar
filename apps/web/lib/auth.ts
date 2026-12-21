@@ -4,12 +4,14 @@ import { notFound, redirect } from "next/navigation";
 import { createAuth } from "./auth-config";
 import { db } from "./db";
 import { env } from "./env";
+import { deploymentOrigins } from "./deployment-checks";
 import { getMailer } from "./mailer";
 
 export const auth = createAuth({
   db,
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
+  extraOrigins: deploymentOrigins(process.env),
   mailer: getMailer(),
   production: env.NODE_ENV === "production",
   signUpPerMinute: env.AUTH_SIGNUP_LIMIT_PER_MINUTE,

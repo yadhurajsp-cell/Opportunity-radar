@@ -54,3 +54,23 @@ export function deploymentProblems(env: DeploymentEnv): string[] {
   }
   return problems;
 }
+
+/**
+ * The other addresses this same deployment legitimately answers on.
+ *
+ * Vercel gives every deployment its own generated address alongside the project's production
+ * domain, and opening the site from the Vercel dashboard lands you on one of those. Signing in
+ * or resetting a password there is refused with "Invalid origin" unless the address is trusted.
+ *
+ * These come from Vercel's own per-deployment variables, so a deployment trusts only itself.
+ * A wildcard such as *.vercel.app would trust every site on the platform, which is why it is
+ * not used. Duplicates are removed so the list stays readable in logs.
+ */
+export function deploymentOrigins(env: Record<string, string | undefined>): string[] {
+  const hosts = [env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL];
+  const origins = hosts
+    .filter((h): h is string => typeof h === "string" && h.length > 0)
+    // Vercel gives a bare host; anything already carrying a scheme is left alone.
+    .map((h) => (/^https?:\/\//.test(h) ? h : `https://${h}`));
+  return [...new Set(origins)];
+}
