@@ -1,0 +1,62 @@
+# The background worker, as a scheduled job.
+#
+# On Vercel nothing can stay running, so instead of one long-lived process this runs one full
+# cycle on a schedule: ask each source that is due, place new events on the map, read new
+# listings with AI, then send notifications and digests. `pnpm once` is the same work the
+# long-running worker does when its timers fire.
+#
+# Without this workflow the site still loads, but the catalogue never changes and no email is
+# ever sent. It is the engine, not an extra.
+name: Radar worker
+
+on:
+  schedule:
+    # Every two hours. Each source has its own interval and is skipped until due, so this is
+    # not two-hourly traffic to anybody — it is how often we check whether anything is due.
+    #
+    # Why not hourly: on a private repository GitHub Free includes 2,000 Actions minutes a
+    # month. At roughly 2 minutes a run, two-hourly uses about 700 and hourly about 1,400 —
+    # close enough to the limit to be uncomfortable. On a public repository minutes are free
+    # and unlimited, so hourly ("0 * * * *") is fine there.
+    - cron: "20 */2 * * *"
+  # Lets you run it immediately from the Actions tab, which is the quickest way to test it.
+  workflow_dispatch:
+
+# Never let two cycles overlap: they would ask the same sources at the same time.
+concurrency:
+  group: radar-worker
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Only the worker and the packages it needs; the website's dependencies are not installed.
+      - run: pnpm install --frozen-lockfile --filter @radar/worker...
+
+      - name: Run one cycle
+        run: pnpm --filter @radar/worker once
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          APP_URL: ${{ secrets.APP_URL }}
+          SMTP_URL: ${{ secrets.SMTP_URL }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          # Optional. Unset means that source or feature is skipped, not that the run fails.
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          AI_PROVIDER: ${{ secrets.AI_PROVIDER }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Lets a site owner contact you about the requests. Optional but courteous.
+          RADAR_USER_AGENT: ${{ secrets.RADAR_USER_AGENT }}

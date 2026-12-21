@@ -6,6 +6,14 @@
 #
 # Migrations here are additive and safe to re-run — the migration table records what has
 # already been applied, so a run with nothing pending does nothing.
+# Applies database migrations when the schema changes on main.
+#
+# Vercel builds the website but does not touch the database, so this is what keeps the two in
+# step. It runs before you deploy, not after: a new column should exist by the time the code
+# that reads it is live.
+#
+# Migrations here are additive and safe to re-run — the migration table records what has
+# already been applied, so a run with nothing pending does nothing.
 name: Migrate database
 
 on:
