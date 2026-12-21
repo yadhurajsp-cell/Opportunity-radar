@@ -11,6 +11,7 @@
 //
 // Exit code 0 means the cycle finished. A source that fails is reported and does not stop the
 // others, because a broken source should not hold up notifications.
+import { and, eq, lt } from "drizzle-orm";
 import { createDb, schema } from "@radar/db";
 import { ADAPTERS } from "@radar/adapters";
 import { providerFromEnv } from "@radar/ai";
@@ -22,6 +23,14 @@ import { describeResult, enrichPending } from "./enrich";
 import { geocodeEvents } from "./geocode";
 
 const APP_URL = process.env.APP_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000";
+
+// How long the source-fetching part of a cycle may take. Sources are asked at a deliberate
+// 2 seconds apart, so a full sweep of everything takes far longer than people expect: Unstop
+// alone is up to 20 pages per category. When the budget runs out the cycle stops asking new
+// sources and goes on to notifications, rather than being killed part-way through by the job
+// timeout — which would leave a run marked "running" forever and skip the emails entirely.
+// Whatever was missed is still due on the next run.
+const BUDGET_MS = Number(process.env.ONCE_BUDGET_MINUTES ?? 40) * 60_000;
 const log = (m: string) => console.log(`[once] ${m}`);
 
 const { db, client } = createDb(DATABASE_URL, { max: 2 });
@@ -32,11 +41,34 @@ try {
   const mailer = createMailer(process.env);
   log(mailer.kind === "smtp" ? `Email: SMTP ${redactSmtpUrl(process.env.SMTP_URL!)}` : "Email: no SMTP_URL set, so nothing will be sent.");
 
+  // A job cancelled mid-run leaves its row saying "running" with nothing to finish it.
+  // Close those off first, so the admin page shows what actually happened.
+  const stale = await db
+    .update(schema.discoveryRun)
+    .set({ status: "failed", finishedAt: new Date(), errorMessage: "The run did not finish: the job was stopped before this source completed." })
+    .where(and(eq(schema.discoveryRun.status, "running"), lt(schema.discoveryRun.startedAt, new Date(Date.now() - 2 * 3_600_000))))
+    .returning({ id: schema.discoveryRun.id });
+  if (stale.length) log(`Closed ${stale.length} run(s) left behind by a stopped job.`);
+
   // ---- 1. sources that are due ---------------------------------------------
   const sources = await db.select().from(schema.source);
   let changed = 0;
+  let outOfTime = false;
 
-  for (const [slug, adapter] of Object.entries(ADAPTERS)) {
+  // Least recently fetched first, so one slow source cannot keep the others from ever running.
+  // A source that has never succeeded sorts first.
+  const order = Object.entries(ADAPTERS).sort(
+    ([a], [b]) =>
+      (sources.find((x) => x.slug === a)?.lastSuccessAt?.getTime() ?? 0) -
+      (sources.find((x) => x.slug === b)?.lastSuccessAt?.getTime() ?? 0),
+  );
+
+  for (const [slug, adapter] of order) {
+    if (Date.now() - started > BUDGET_MS) {
+      outOfTime = true;
+      log(`Out of time after ${Math.round((Date.now() - started) / 60_000)} min; the rest stay due for the next run.`);
+      break;
+    }
     const row = sources.find((x) => x.slug === slug);
     if (!row?.enabled) continue;
 
@@ -94,7 +126,11 @@ try {
   const d = await digestAll(db, mailer, APP_URL, new Date(), (m) => log(m.trim()));
   if (d.sent || d.failed) log(`Digest emails: ${d.sent} sent, ${d.failed} failed.`);
 
-  log(`Done in ${((Date.now() - started) / 1000).toFixed(1)} s${failures ? `, with ${failures} source failure(s)` : ""}.`);
+  log(
+    `Done in ${((Date.now() - started) / 60_000).toFixed(1)} min` +
+      `${failures ? `, with ${failures} source failure(s)` : ""}` +
+      `${outOfTime ? ", and sources left for next time" : ""}.`,
+  );
 } catch (e) {
   console.error("[once] The cycle stopped early:", e);
   process.exitCode = 1;
