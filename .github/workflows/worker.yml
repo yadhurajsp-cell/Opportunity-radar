@@ -7,6 +7,15 @@
 #
 # Without this workflow the site still loads, but the catalogue never changes and no email is
 # ever sent. It is the engine, not an extra.
+# The background worker, as a scheduled job.
+#
+# On Vercel nothing can stay running, so instead of one long-lived process this runs one full
+# cycle on a schedule: ask each source that is due, place new events on the map, read new
+# listings with AI, then send notifications and digests. `pnpm once` is the same work the
+# long-running worker does when its timers fire.
+#
+# Without this workflow the site still loads, but the catalogue never changes and no email is
+# ever sent. It is the engine, not an extra.
 name: Radar worker
 
 on:
@@ -30,7 +39,11 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A full sweep is slow on purpose: sources are asked 2 seconds apart, and Unstop alone is
+    # up to 20 pages per category. The cycle stops asking new sources after its own budget
+    # (ONCE_BUDGET_MINUTES, 40 by default) and still sends notifications, so this ceiling is
+    # only a backstop for something genuinely stuck.
+    timeout-minutes: 50
     permissions:
       contents: read
     steps:
@@ -60,3 +73,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Lets a site owner contact you about the requests. Optional but courteous.
           RADAR_USER_AGENT: ${{ secrets.RADAR_USER_AGENT }}
+          # Stop asking new sources after this many minutes and move on to notifications,
+          # leaving the rest due for the next run. Keep it below timeout-minutes above.
+          ONCE_BUDGET_MINUTES: "40"
