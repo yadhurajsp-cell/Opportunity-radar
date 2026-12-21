@@ -30,7 +30,8 @@ const APP_URL = process.env.APP_URL || process.env.BETTER_AUTH_URL || "http://lo
 // sources and goes on to notifications, rather than being killed part-way through by the job
 // timeout — which would leave a run marked "running" forever and skip the emails entirely.
 // Whatever was missed is still due on the next run.
-const BUDGET_MS = Number(process.env.ONCE_BUDGET_MINUTES ?? 40) * 60_000;
+const budgetMinutes = Number(process.env.ONCE_BUDGET_MINUTES?.trim() || 40);
+const BUDGET_MS = (Number.isFinite(budgetMinutes) && budgetMinutes > 0 ? budgetMinutes : 40) * 60_000;
 const log = (m: string) => console.log(`[once] ${m}`);
 
 const { db, client } = createDb(DATABASE_URL, { max: 2 });
@@ -112,12 +113,18 @@ try {
   }
 
   // ---- 3. AI reading --------------------------------------------------------
-  const ai = providerFromEnv();
-  if (ai) {
-    const r = await enrichPending(db, ai, { limit: 25 });
-    if (r.read || r.stoppedBecause) log(describeResult(r, ai));
-  } else {
-    log("AI reading is off, so listings show source facts only.");
+  // Kept inside its own try: summaries are a bonus, and losing them must never cost somebody
+  // the deadline reminder that comes next.
+  try {
+    const ai = providerFromEnv();
+    if (ai) {
+      const r = await enrichPending(db, ai, { limit: 25 });
+      if (r.read || r.stoppedBecause) log(describeResult(r, ai));
+    } else {
+      log("AI reading is off, so listings show source facts only.");
+    }
+  } catch (e) {
+    log(`AI reading was skipped: ${e instanceof Error ? e.message : String(e)}`);
   }
 
   // ---- 4. notifications and digests -----------------------------------------

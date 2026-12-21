@@ -16,9 +16,13 @@ type Env = Record<string, string | undefined>;
 /**
  * Picks the provider from .env. Nothing set means Ollama on this PC, the free option.
  * Returns null for AI_PROVIDER=none, and throws for settings that can't work.
+ *
+ * An empty value counts as not set. This matters in CI: a GitHub Actions step that passes an
+ * optional secret gets an empty string when the secret does not exist, not an absent variable,
+ * and treating that as a typo would stop a run that simply has no AI configured.
  */
 export function providerFromEnv(env: Env = process.env, fetchImpl?: FetchLike): AiProvider | null {
-  const choice = (env.AI_PROVIDER ?? "ollama").trim().toLowerCase();
+  const choice = (env.AI_PROVIDER?.trim() || "ollama").toLowerCase();
   if (choice === "none" || choice === "off") return null;
   if (choice === "ollama")
     return new OllamaProvider({ baseUrl: env.OLLAMA_URL, model: env.OLLAMA_MODEL?.trim() || DEFAULT_OLLAMA_MODEL, fetchImpl });

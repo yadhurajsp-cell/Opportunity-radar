@@ -113,6 +113,15 @@ describe("choosing a provider from .env", () => {
     expect(providerFromEnv({ AI_PROVIDER: "none" })).toBeNull();
     expect(() => providerFromEnv({ AI_PROVIDER: "anthropic" })).toThrow(/ANTHROPIC_API_KEY/);
     expect(providerFromEnv({ AI_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "k" })?.model).toBe("claude-haiku-5-5");
+    // A GitHub Actions step passing a secret that does not exist supplies an empty string,
+    // not an absent variable. Treating that as a typo stopped a whole worker run once.
+    for (const empty of ["", "   "]) {
+      expect(() => providerFromEnv({ AI_PROVIDER: empty })).not.toThrow();
+      expect(providerFromEnv({ AI_PROVIDER: empty })?.name).toBe(providerFromEnv({})?.name);
+    }
+    expect(providerFromEnv({ AI_PROVIDER: " NONE " })).toBeNull();
+    // A real typo is still reported, rather than silently doing nothing.
+    expect(() => providerFromEnv({ AI_PROVIDER: "gpt" })).toThrow(/must be ollama, anthropic or none/);
     expect(() => providerFromEnv({ AI_PROVIDER: "gpt" })).toThrow(/ollama, anthropic or none/);
   });
 });
