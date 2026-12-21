@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Opportunity Radar — Discover, Evaluate &amp; Track AI/ML Opportunities</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A12F00',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8410C',
+        'on-primary-container': '#FFF2EE',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B3F5EB',
+        'on-secondary-container': '#003732',
+        'tertiary': '#864700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#4D2600',
+        'accent': '#D97707',
+        'on-accent': '#2A2A2A',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#5C2F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#261814',
+        'surface': '#FFF8F6',
+        'surface-dim': '#EED4CD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF1ED',
+        'surface-container': '#FFE9E3',
+        'surface-container-high': '#FDE3DB',
+        'surface-container-highest': '#F7DDD5',
+        'on-surface': '#261814',
+        'surface-variant': '#FFDBD0',
+        'on-surface-variant': '#5A4139',
+        'outline': '#735850',
+        'outline-variant': '#E2BFB5',
+        'inverse-surface': '#3D2D28',
+        'inverse-on-surface': '#FFEDE8',
+        'inverse-primary': '#FFB59E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } .bg-radar-dots { background-color: #FFF8F6; background-image: radial-gradient(#E2BFB5 1.5px, transparent 1.5px); background-size: 18px 18px; } .bg-reckless-stripe { background-image: repeating-linear-gradient(-45deg, #FFF1ED, #FFF1ED 10px, #FFE9E3 10px, #FFE9E3 20px); } .funky-card { border: 2px solid #261814 !important; box-shadow: 5px 5px 0 0 #261814; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1); } .funky-card:hover { transform: translate(-2px, -2px) rotate(-0.35deg); box-shadow: 8px 8px 0 0 #261814; } .funky-btn { border: 2px solid #261814 !important; box-shadow: 3px 3px 0 0 #261814; transition: transform 100ms ease-out, box-shadow 100ms ease-out; } .funky-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 #261814; } .funky-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #261814; } @keyframes radarPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.72; } } @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } } .radar-pulse { animation: radarPing 1.8s cubic-bezier(0.2, 0, 0, 1) infinite; } .marquee-track { display: flex; width: max-content; animation: marqueeScroll 22s linear infinite; } .marquee-track:hover { animation-play-state: paused; } @media (prefers-reduced-motion: reduce) { .radar-pulse, .marquee-track { animation: none; } .funky-card:hover, .funky-btn:hover { transform: none; } }</style>
+</head>
+<body class="bg-radar-dots text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b-2 border-on-surface">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-gutter-sm text-on-surface">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center funky-btn">
+          <span class="material-symbols-outlined text-[18px] radar-pulse" aria-hidden="true">radar</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">AI Opportunity Radar</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#preview" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Discovery Preview</a>
+        <a href="#categories" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Categories</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <a href="../home-dashboard/HomeDashboard.html" class="px-gutter-sm sm:px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap funky-btn">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <a href="../explore-opportunities/ExploreOpportunities.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm bg-primary text-on-primary rounded hover:bg-primary-container whitespace-nowrap funky-btn">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fearless Kinetic Signal Ticker -->
+  <div class="bg-on-surface text-surface border-b-2 border-on-surface overflow-hidden py-gutter-xs select-none" aria-hidden="true">
+    <div class="marquee-track font-mono text-mono-sm tracking-wide">
+      <span class="px-gutter-lg whitespace-nowrap">⚡ LIVE AI &amp; ML RADAR /// 96% PROFILE MATCH /// TRICHY ↔ BENGALURU 250 KM + GLOBAL ONLINE /// ZERO FLUFF, PURE SIGNAL /// DEADLINES LOCKED ///</span>
+      <span class="px-gutter-lg whitespace-nowrap">⚡ LIVE AI &amp; ML RADAR /// 96% PROFILE MATCH /// TRICHY ↔ BENGALURU 250 KM + GLOBAL ONLINE /// ZERO FLUFF, PURE SIGNAL /// DEADLINES LOCKED ///</span>
+    </div>
+  </div>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="border-b-2 border-on-surface bg-radar-dots">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-secondary-container border-2 border-on-surface rounded -rotate-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-success radar-pulse" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">LIVE AI &amp; ML RADAR</span>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-warning-container border-2 border-on-surface rounded rotate-2">
+              <span class="material-symbols-outlined text-[14px] text-on-warning-container" aria-hidden="true">bolt</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-warning-container">BUILT FOR STUDENTS</span>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary text-on-primary border-2 border-on-surface rounded -rotate-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ZERO FLUFF</span>
+            </div>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Every AI &amp; ML opportunity, filtered for your eligibility and location.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Stop checking dozens of university boards, LinkedIn posts, and event portals. AI Opportunity Radar unifies hackathons, competitions, conferences, and research openings—showing you what fits your degree, skills, and travel radius before you click register.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="../explore-opportunities/ExploreOpportunities.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded hover:bg-primary-container funky-btn">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Opportunities</span>
+            </a>
+
+            <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container-lowest text-on-surface rounded hover:bg-surface-container-low funky-btn">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+            </a>
+          </div>
+
+          <!-- 5 Core Questions Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t-2 border-on-surface/20">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">01 · AVAILABILITY</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Online global + 250 km offline radius</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">02 · ELIGIBILITY</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clear student &amp; team rules upfront</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">03 · DEADLINES</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Milestones &amp; closing-soon alerts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Discovery Preview Card -->
+        <div id="preview" class="lg:col-span-5">
+          <div class="bg-surface-container-lowest rounded-md overflow-hidden funky-card">
+            <div class="px-gutter-md py-gutter-sm bg-secondary-container border-b-2 border-on-surface flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[16px] text-on-secondary-container" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Interactive Discovery Preview</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">Illustrative Sample Data</span>
+            </div>
+
+            <!-- Interactive Filter Bar -->
+            <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex flex-wrap items-center gap-gutter-xs bg-surface">
+              <button type="button" data-preview-filter="all" class="preview-filter-btn px-gutter-sm py-gutter-xs rounded text-label-md font-label bg-primary text-on-primary">All (3)</button>
+              <button type="button" data-preview-filter="online" class="preview-filter-btn px-gutter-sm py-gutter-xs rounded text-label-md font-label bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-outline">Global Online</button>
+              <button type="button" data-preview-filter="local" class="preview-filter-btn px-gutter-sm py-gutter-xs rounded text-label-md font-label bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-outline">Bengaluru / Trichy 250 km</button>
+            </div>
+
+            <!-- Preview Cards -->
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <article data-format="local" class="preview-item bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Hackathon</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">94% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Verified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Bengaluru AI Agents Sprint</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">IISc Innovation Hub · Offline · 198 km from Trichy</p>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant/60">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Reg closes: Dec 19 (3d left)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Free · UG/PG</span>
+                </div>
+              </article>
+
+              <article data-format="online" class="preview-item bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Competition</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">91% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Verified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Open RAG Retrieval Benchmark</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Global AI Collective · Online · Global</p>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant/60">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reg closes: Jan 04</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">$5,000 pool</span>
+                </div>
+              </article>
+
+              <article data-format="local" class="preview-item bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Workshop</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">86% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-gutter-sm py-gutter-xs rounded">Source Pending</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Applied MLOps &amp; Quantization Lab</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">NIT Trichy ACM · Offline · 4 km</p>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant/60">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reg closes: Dec 28</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Prize: Undisclosed</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Platform Benefits (Answering the 5 Questions) -->
+    <section class="py-section border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-gutter-sm">
+            Built to take you from discovery to submission
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Every card and workflow is structured to answer what matters before you invest hours into an application.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">location_on</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Multi-Location + Global Radar</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Online events surface globally. Offline and hybrid events match against multiple saved cities—such as Tiruchirappalli and Bengaluru—within your custom radius.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">fact_check</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Match Score vs. Verification</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Relevance scores reflect your technical interests and eligibility, kept strictly separate from source verification. Missing organizer fields are flagged as Undisclosed.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">event_upcoming</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Milestone &amp; Deadline Tracking</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Track registration cutoffs, abstract submissions, prototype rounds, and demo days across an 8-stage pipeline from Discovered to Completed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Categories & Topics -->
+    <section id="categories" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Nine opportunity formats, eleven AI/ML domains
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Whether you are looking for a weekend LLM hackathon, a summer undergraduate research fellowship, or a local MLOps workshop, every listing is normalized into one searchable schema.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="../explore-opportunities/ExploreOpportunities.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+              <span>Browse all categories</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-gutter-sm">Opportunity Categories</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Hackathons</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">AI/ML Competitions</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Conferences</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Workshops</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Meetups</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Bootcamps</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Webinars</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Research Opportunities</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-md text-on-surface">Developer Events</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-gutter-sm">Tracked AI/ML Topics</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Generative AI</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">LLMs</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">AI Agents</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Machine Learning</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Deep Learning</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">NLP</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Computer Vision</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">RAG</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">MLOps</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Data Science</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">Robotics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-section bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-gutter-lg">How AI Opportunity Radar works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 1 · AGGREGATE &amp; DEDUPLICATE</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sources unified with attribution</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">University pages, hackathon platforms, and developer communities are indexed and deduplicated while preserving every official source link.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 2 · FILTER &amp; EVALUATE</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ranked by your profile &amp; radius</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Set your degree level, technical topics, and multiple home locations. Check eligibility, fees, and prize details on every card.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STEP 3 · TRACK &amp; PARTICIPATE</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Deadline reminders for saved events</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Move opportunities from Interested to Registered and receive timely reminders for abstract, prototype, and final submission cutoffs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-lg">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        AI Opportunity Radar — Sample listings shown are illustrative design demonstrations, not live verified events.
+      </p>
+      <div class="flex items-center gap-gutter-md">
+        <a href="../explore-opportunities/ExploreOpportunities.html" class="font-label text-label-md text-primary hover:underline">Explore</a>
+        <a href="../home-dashboard/HomeDashboard.html" class="font-label text-label-md text-primary hover:underline">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.preview-filter-btn');
+      const items = document.querySelectorAll('.preview-item');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-preview-filter');
+          buttons.forEach((b) => {
+            b.className = 'preview-filter-btn px-gutter-sm py-gutter-xs rounded text-label-md font-label bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-outline';
+          });
+          btn.className = 'preview-filter-btn px-gutter-sm py-gutter-xs rounded text-label-md font-label bg-primary text-on-primary';
+          items.forEach((item) => {
+            if (filter === 'all' || item.getAttribute('data-format') === filter) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

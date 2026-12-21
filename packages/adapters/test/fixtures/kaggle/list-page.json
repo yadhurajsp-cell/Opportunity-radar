@@ -1,0 +1,46 @@
+{
+  "_note": "NOT a recorded response. Built from the field names and formats in Kaggle's official SDK (kagglesdk 0.1.40, ApiListCompetitionsResponse / ApiCompetition), because the API needs a signed-in token. Values are illustrative test data; replace with a recorded response after the first real run.",
+  "competitions": [
+    {
+      "id": 1,
+      "ref": "example-llm-reasoning-challenge",
+      "title": "Example LLM Reasoning Challenge",
+      "url": "https://www.kaggle.com/competitions/example-llm-reasoning-challenge",
+      "description": "Fine-tune large language models to solve maths word problems",
+      "organizationName": "Example Org",
+      "category": "Featured",
+      "reward": "$50,000",
+      "tags": [{ "ref": "nlp", "name": "nlp" }],
+      "deadline": "2027-03-01T23:59:00.000Z",
+      "enabledDate": "2026-11-20T00:00:00.000Z",
+      "newEntrantDeadline": "2027-02-22T23:59:00.000Z",
+      "mergerDeadline": "2027-02-22T23:59:00.000Z",
+      "maxTeamSize": 5,
+      "evaluationMetric": "Accuracy",
+      "submissionsDisabled": false
+    },
+    {
+      "id": 2,
+      "ref": "example-playground-tabular",
+      "title": "Example Playground Series",
+      "url": "https://www.kaggle.com/competitions/example-playground-tabular",
+      "description": "Practise your tabular machine learning skills",
+      "hostName": "kaggle",
+      "category": "Playground",
+      "reward": "Swag",
+      "tags": [],
+      "deadline": "2027-01-31T23:59:00.000Z",
+      "enabledDate": "2027-01-01T00:00:00.000Z",
+      "maxTeamSize": 3
+    },
+    {
+      "id": 3,
+      "ref": "example-finished-challenge",
+      "title": "Example Finished Challenge",
+      "url": "https://www.kaggle.com/competitions/example-finished-challenge",
+      "reward": "$10,000",
+      "deadline": "2026-10-01T23:59:00.000Z"
+    }
+  ],
+  "nextPageToken": ""
+}

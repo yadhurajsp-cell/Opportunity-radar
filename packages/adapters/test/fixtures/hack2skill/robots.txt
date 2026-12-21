@@ -1,0 +1,16 @@
+# Excerpt of https://hack2skill.com/robots.txt recorded on 2026-12-17.
+# Real lines, in their original order; the full file lists ~480 individual /event/ paths and is trimmed here.
+User-agent: *
+Allow: /
+Allow: /event/
+Disallow: /error404
+Disallow: /organizer-dashboard
+Disallow: /dashboard/
+Disallow: /staff/
+Disallow: /admin/
+Disallow: /legacy/
+Disallow: /event/preview/
+Disallow: /event/digithon2024
+Disallow: /event/webengagetestinghackathon
+
+Sitemap: https://hack2skill.com/sitemap.xml

@@ -1,0 +1,440 @@
+{
+ "_note": "Real Unstop listings recorded 2026-12-16 from /api/public/opportunity/search-result, trimmed to the fields the adapter reads (details shortened, VishwaNova prize list cut to its top 3).",
+ "data": {
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 30,
+  "total": 4,
+  "data": [
+   {
+    "id": 1867476,
+    "title": "Ai Agent Sprint Hackathon",
+    "type": "hackathons",
+    "subtype": "online_coding_challenge",
+    "region": "online",
+    "status": "LIVE",
+    "regn_open": 1,
+    "public_url": "hackathons/ai-agent-sprint-hackathon-product-space-1867476",
+    "seo_url": "https://unstop.com/hackathons/ai-agent-sprint-hackathon-product-space-1867476",
+    "short_url": "https://unstop.com/o/GFb5g6w",
+    "end_date": "2026-12-27T23:59:00+05:30",
+    "isPaid": false,
+    "updated_at": "2026-12-16T15:34:33+05:30",
+    "organisation": {
+     "name": "Product Space",
+     "public_url": "c/product-space-764761"
+    },
+    "address_with_country_logo": {
+     "address": "",
+     "city": "",
+     "state": "",
+     "country": null,
+     "lat": null,
+     "lng": null
+    },
+    "locations": [],
+    "prizes": [
+     {
+      "cash": 25000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "1st Runner Up",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     },
+     {
+      "cash": 15000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "2nd Runner Up",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     },
+     {
+      "cash": 10000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "3rd Runner Up",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     },
+     {
+      "cash": 50000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "In Kind",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     }
+    ],
+    "regnRequirements": {
+     "start_regn_dt": "2026-12-16T00:00:00+05:30",
+     "end_regn_dt": "2026-12-27T23:59:00+05:30",
+     "reg_status": "STARTED",
+     "min_team_size": 1,
+     "max_team_size": 2
+    },
+    "filters": [
+     {
+      "name": "Engineering Students",
+      "type": "eligible"
+     },
+     {
+      "name": "Postgraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Undergraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Management",
+      "type": "eligible"
+     },
+     {
+      "name": "Medical",
+      "type": "eligible"
+     },
+     {
+      "name": "Law",
+      "type": "eligible"
+     },
+     {
+      "name": "Arts, Commerce, Sciences & Others",
+      "type": "eligible"
+     }
+    ],
+    "required_skills": [
+     {
+      "skill_name": "Artificial Intelligence (AI)"
+     },
+     {
+      "skill_name": "API Integration"
+     },
+     {
+      "skill_name": "System Architecture"
+     },
+     {
+      "skill_name": "Problem Solving"
+     },
+     {
+      "skill_name": "GitHub"
+     }
+    ],
+    "workfunction": [
+     {
+      "name": "Agentic AI Engineer"
+     },
+     {
+      "name": "AI Engineering"
+     }
+    ],
+    "details": "<p><strong>Overview:</strong></p>\n<ul>\n<li><strong>Registrations:</strong>&nbsp;Now Open</li>\n<li><strong>Kickoff Session:</strong> 26th Dec (Saturday), 2026</li>\n</ul>"
+   },
+   {
+    "id": 1867112,
+    "title": "Mackathons Primus 2026 | ₹70,000 Prize Pool Hackathon",
+    "type": "hackathons",
+    "subtype": "online_coding_challenge",
+    "region": "online",
+    "status": "LIVE",
+    "regn_open": 1,
+    "public_url": "hackathons/mackathons-primus-2026-rs70000-prize-pool-hackathon-pravin-patil-college-of-engineering-and-technology-mira-b-1867112",
+    "seo_url": "https://unstop.com/hackathons/mackathons-primus-2026-rs70000-prize-pool-hackathon-pravin-patil-college-of-engineering-and-technology-mira-b-1867112",
+    "short_url": "https://unstop.com/o/yU5dFRm",
+    "end_date": "2026-12-30T00:00:00+05:30",
+    "isPaid": false,
+    "updated_at": "2026-12-16T10:29:35+05:30",
+    "organisation": {
+     "name": "Pravin Patil College of engineering and Technology Mira Bhayandar",
+     "public_url": "c/pravin-patil-college-of-engineering-and-technology-mira-bhayandar-1868057"
+    },
+    "address_with_country_logo": {
+     "address": "",
+     "city": "",
+     "state": "",
+     "country": null,
+     "lat": null,
+     "lng": null
+    },
+    "locations": [],
+    "prizes": [],
+    "regnRequirements": {
+     "start_regn_dt": "2026-12-16T00:00:00+05:30",
+     "end_regn_dt": "2026-12-30T00:00:00+05:30",
+     "reg_status": "STARTED",
+     "min_team_size": 1,
+     "max_team_size": 4
+    },
+    "filters": [
+     {
+      "name": "Experienced Professionals",
+      "type": "eligible"
+     },
+     {
+      "name": "Engineering Students",
+      "type": "eligible"
+     },
+     {
+      "name": "Postgraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Undergraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Fresher",
+      "type": "eligible"
+     }
+    ],
+    "required_skills": [
+     {
+      "skill_name": "Teamwork and Collaboration"
+     },
+     {
+      "skill_name": "Problem Solving"
+     },
+     {
+      "skill_name": "Backend development"
+     },
+     {
+      "skill_name": "Database Design"
+     },
+     {
+      "skill_name": "UI/UX Design"
+     }
+    ],
+    "workfunction": [
+     {
+      "name": "Software Development"
+     }
+    ],
+    "details": "<p>Mackathons Primus is a hackathon where dreamers gather and greatness begins. Form a team of 4, pick a problem statement and compete for a ₹70,000 prize pool.</p>\n<p><strong>Eligibility</strong></p>\n<ul dir=\"ltr\">\n<li>Open to frontend, backend and database builders</li>\n<li>Team of exactly 4: 1 admin and 3 members</li>\n</ul>"
+   },
+   {
+    "id": 1858130,
+    "title": "Cloudathon ",
+    "type": "hackathons",
+    "subtype": "online_coding_challenge",
+    "region": "offline",
+    "status": "LIVE",
+    "regn_open": 1,
+    "public_url": "hackathons/cloudathon-cloudathon-thiran-2027-sri-eshwar-college-of-engineering-sece-1858130",
+    "seo_url": "https://unstop.com/hackathons/cloudathon-cloudathon-thiran-2027-sri-eshwar-college-of-engineering-sece-1858130",
+    "short_url": "https://unstop.com/o/cKDmiSH",
+    "end_date": "2027-01-28T16:30:00+05:30",
+    "isPaid": true,
+    "updated_at": "2026-12-16T14:18:04+05:30",
+    "organisation": {
+     "name": "Sri Eshwar College of Engineering (SECE)",
+     "public_url": "c/sri-eshwar-college-of-engineering-sece-placement-interview-competitions-articles-videos-10714"
+    },
+    "address_with_country_logo": {
+     "address": "Sri Eshwar College of Engineering",
+     "city": "Coimbatore",
+     "state": "Tamil Nadu",
+     "country": {
+      "name": "India"
+     },
+     "lat": null,
+     "lng": null
+    },
+    "locations": [],
+    "prizes": [
+     {
+      "cash": 20000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "\tOverall Winner",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     },
+     {
+      "cash": 10000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "First Runner-Up",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     },
+     {
+      "cash": 5000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "Second Runner-Up",
+      "prize_type": "cash",
+      "others": "",
+      "certificate": 1
+     }
+    ],
+    "regnRequirements": {
+     "start_regn_dt": "2026-12-14T00:00:00+05:30",
+     "end_regn_dt": "2027-01-08T23:59:00+05:30",
+     "reg_status": "STARTED",
+     "min_team_size": 5,
+     "max_team_size": 6
+    },
+    "filters": [
+     {
+      "name": "Engineering Students",
+      "type": "eligible"
+     },
+     {
+      "name": "Postgraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Undergraduate",
+      "type": "eligible"
+     }
+    ],
+    "required_skills": [
+     {
+      "skill_name": "Internet of Things (IoT)"
+     },
+     {
+      "skill_name": "Artificial Intelligence (AI)"
+     },
+     {
+      "skill_name": "Cloud computing"
+     },
+     {
+      "skill_name": "Machine Learning Concepts"
+     },
+     {
+      "skill_name": "Problem Solving"
+     }
+    ],
+    "workfunction": [
+     {
+      "name": "Quizzes & Treasure Hunt"
+     },
+     {
+      "name": "Cloud Computing"
+     }
+    ],
+    "details": "<p dir=\"ltr\">Cloudathon is a technology-driven hackathon focused on building innovative, scalable, and sustainable cloud-based solutions to solve real-world challenges.</p>\n<ul>\n<li dir=\"ltr\">The event encourages students to explore emerging technologies such as Artificial Intelligence, Machine Learning, IoT, Cybersecurity, Big Data Analytics, and Cloud Computing.</li>\n</ul>"
+   },
+   {
+    "id": 1858769,
+    "title": "VishwaNova 2.0 - National Level Project Hackathon",
+    "type": "hackathons",
+    "subtype": "online_coding_challenge",
+    "region": "offline",
+    "status": "LIVE",
+    "regn_open": 1,
+    "public_url": "hackathons/vishwanova-20-national-level-project-hackathon-mit-world-peace-university-pune-maharashtra-1858769",
+    "seo_url": "https://unstop.com/hackathons/vishwanova-20-national-level-project-hackathon-mit-world-peace-university-pune-maharashtra-1858769",
+    "short_url": "https://unstop.com/o/bhEGUQS",
+    "end_date": "2027-02-11T14:33:04+05:30",
+    "isPaid": true,
+    "updated_at": "2026-12-16T13:58:26+05:30",
+    "organisation": {
+     "name": "MIT World Peace University, Pune, Maharashtra",
+     "public_url": "c/mit-kothrud-691062"
+    },
+    "address_with_country_logo": {
+     "address": "MIT World Peace University ",
+     "city": "Pune",
+     "state": "Maharashtra",
+     "country": {
+      "name": "India"
+     },
+     "lat": null,
+     "lng": null
+    },
+    "locations": [],
+    "prizes": [
+     {
+      "cash": 80000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "1",
+      "prize_type": "cash",
+      "others": "WINNER",
+      "certificate": 1
+     },
+     {
+      "cash": 50000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "2",
+      "prize_type": "cash",
+      "others": "First Runner Up",
+      "certificate": 1
+     },
+     {
+      "cash": 30000,
+      "max_cash": null,
+      "currencyCode": "INR",
+      "rank": "3",
+      "prize_type": "cash",
+      "others": "Second Runner Up",
+      "certificate": 1
+     }
+    ],
+    "regnRequirements": {
+     "start_regn_dt": "2026-12-01T00:00:00+05:30",
+     "end_regn_dt": "2026-12-21T14:37:39+05:30",
+     "reg_status": "STARTED",
+     "min_team_size": 2,
+     "max_team_size": 4
+    },
+    "filters": [
+     {
+      "name": "Engineering Students",
+      "type": "eligible"
+     },
+     {
+      "name": "Postgraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "Undergraduate",
+      "type": "eligible"
+     },
+     {
+      "name": "School Students",
+      "type": "eligible"
+     }
+    ],
+    "required_skills": [
+     {
+      "skill_name": "Creative Thinking"
+     },
+     {
+      "skill_name": "Problem Solving"
+     },
+     {
+      "skill_name": "Technical Presentations"
+     },
+     {
+      "skill_name": "New Product Development"
+     },
+     {
+      "skill_name": "Technical Communication"
+     }
+    ],
+    "workfunction": [
+     {
+      "name": "Conferences"
+     },
+     {
+      "name": "Applied Research"
+     },
+     {
+      "name": "Industrial R&D"
+     }
+    ],
+    "details": "<p dir=\"ltr\">VishwaNova 2.0 is a national-level innovation project hackathon designed to bring together students from across India to build, showcase, and present impactful solutions.</p>"
+   }
+  ]
+ }
+}

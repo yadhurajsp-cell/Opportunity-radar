@@ -1,0 +1,33 @@
+{
+  "name": "@radar/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "discover": "tsx src/discover.ts",
+    "enrich": "tsx src/enrich-cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "notify": "tsx src/notify-cli.ts",
+    "perf": "tsx src/perf.ts",
+    "once": "tsx src/once.ts"
+  },
+  "dependencies": {
+    "@radar/adapters": "workspace:*",
+    "@radar/ai": "workspace:*",
+    "@radar/catalog": "workspace:*",
+    "@radar/core": "workspace:*",
+    "@radar/db": "workspace:*",
+    "@radar/mail": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "pg-boss": "12.42.1",
+    "postgres": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

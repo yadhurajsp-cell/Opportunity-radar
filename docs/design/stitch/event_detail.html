@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Systems Buildathon — AI Opportunity Radar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A12F00',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8410C',
+        'on-primary-container': '#FFF2EE',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B3F5EB',
+        'on-secondary-container': '#003732',
+        'tertiary': '#864700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#4D2600',
+        'accent': '#D97707',
+        'on-accent': '#2A2A2A',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#5C2F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#261814',
+        'surface': '#FFF8F6',
+        'surface-dim': '#EED4CD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF1ED',
+        'surface-container': '#FFE9E3',
+        'surface-container-high': '#FDE3DB',
+        'surface-container-highest': '#F7DDD5',
+        'on-surface': '#261814',
+        'surface-variant': '#FFDBD0',
+        'on-surface-variant': '#5A4139',
+        'outline': '#735850',
+        'outline-variant': '#E2BFB5',
+        'inverse-surface': '#3D2D28',
+        'inverse-on-surface': '#FFEDE8',
+        'inverse-primary': '#FFB59E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } .bg-radar-dots { background-color: #FFF8F6; background-image: radial-gradient(#E2BFB5 1.5px, transparent 1.5px); background-size: 18px 18px; } .bg-reckless-stripe { background-image: repeating-linear-gradient(-45deg, #FFF1ED, #FFF1ED 10px, #FFE9E3 10px, #FFE9E3 20px); } .funky-card { border: 2px solid #261814 !important; box-shadow: 5px 5px 0 0 #261814; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1); } .funky-card:hover { transform: translate(-2px, -2px) rotate(-0.35deg); box-shadow: 8px 8px 0 0 #261814; } .funky-btn { border: 2px solid #261814 !important; box-shadow: 3px 3px 0 0 #261814; transition: transform 100ms ease-out, box-shadow 100ms ease-out; } .funky-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 #261814; } .funky-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #261814; } @keyframes radarPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.72; } } .radar-pulse { animation: radarPing 1.8s cubic-bezier(0.2, 0, 0, 1) infinite; } @media (prefers-reduced-motion: reduce) { .radar-pulse { animation: none; } .funky-card:hover, .funky-btn:hover { transform: none; } }</style>
+</head>
+<body class="bg-radar-dots text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent App Sidebar (verbatim shell parity) -->
+  <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r-2 border-on-surface flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="h-16 px-gutter-md border-b-2 border-on-surface flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0 funky-btn">
+          <span class="material-symbols-outlined text-[18px] radar-pulse" aria-hidden="true">radar</span>
+        </span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">AI Opportunity Radar</span>
+      </div>
+
+      <nav aria-label="Application" class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../explore-opportunities/ExploreOpportunities.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-secondary-container text-on-secondary-container border-2 border-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-lg">Explore</span>
+        </a>
+        <a href="../saved-opportunities/SavedOpportunities.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-lg">Saved</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-surface-container text-on-surface-variant rounded font-mono text-mono-sm tabular-nums">7</span>
+        </a>
+        <a href="../deadlines/Deadlines.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Deadlines</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-warning-container text-on-warning-container rounded font-mono text-mono-sm tabular-nums">3</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-primary text-on-primary rounded font-mono text-mono-sm tabular-nums">4</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t-2 border-on-surface flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container border-2 border-on-surface flex items-center justify-center font-label text-label-md shrink-0">AK</div>
+      <div class="min-w-0">
+        <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya Krishnan</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Tech CSE · Year 3</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b-2 border-on-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../explore-opportunities/ExploreOpportunities.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Explore</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline">Sample Listing · Illustrative</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Hero Summary & Action Bar -->
+      <section class="bg-surface-container-lowest rounded-md p-gutter-lg flex flex-col gap-gutter-md funky-card">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Hackathon</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded">Hybrid · Chennai + Online</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">96% Profile Match</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Source Verified</span>
+              </span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Agentic Systems Buildathon 2026
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Organized by <strong>IIT Madras Research Park &amp; AI4Bharat</strong> · 320 km from Tiruchirappalli · 345 km from Bengaluru
+            </p>
+          </div>
+
+          <!-- Primary Action Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-sm lg:justify-end">
+            <button type="button" id="btn-save" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface rounded hover:bg-surface-container-low font-label text-label-lg funky-btn">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+              <span id="btn-save-text">Save Opportunity</span>
+            </button>
+            <button type="button" id="btn-interested" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface rounded hover:bg-surface-container-low font-label text-label-lg funky-btn">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+              <span>Mark as Interested</span>
+            </button>
+            <button type="button" id="btn-registered" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-secondary-container text-on-secondary-container rounded hover:bg-secondary-container/80 font-label text-label-lg funky-btn">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span>Mark as Registered</span>
+            </button>
+            <a href="#official-source" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded hover:bg-primary-container funky-btn">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Official Registration</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Key Scannable Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Registration Deadline</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">Dec 19, 2026 (3d left)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Prize Pool &amp; Rewards</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">₹2,50,000 + Compute</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Registration Fee</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-success">Free (Travel stipend: Undisclosed)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Team Size</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">2 – 4 members</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Detail Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left 8 cols: Overview, Eligibility, Milestones, Schedule -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Event Overview</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              A 36-hour hybrid buildathon focused on multi-step autonomous AI agents, tool-calling reliability, and domain-specific Retrieval-Augmented Generation (RAG) workflows for Indian languages and developer tooling.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">AI Agents</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">RAG</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">LLMs</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container/60 rounded font-label text-label-md text-on-secondary-container">NLP</span>
+            </div>
+          </section>
+
+          <!-- Eligibility Requirements -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Eligibility Requirements</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">You meet all criteria</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm text-body-md font-body text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                <span>Open to undergraduate (B.Tech / B.E. / B.Sc) and postgraduate students across India.</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-body-md font-body text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+                <span>Teams of 2 to 4 students; cross-college teams are permitted.</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-body-md font-body text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">info</span>
+                <span>Offline finals require at least 2 team members present at IIT Madras Research Park.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Submission Milestones & Schedule -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Submission Milestones &amp; Schedule</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">1. Registration &amp; Team Formation</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Submit team roster and GitHub handles</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Dec 19, 2026 · 23:59 IST</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">2. Idea &amp; Architecture Abstract</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2-page PDF architecture proposal</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 24, 2026 · 23:59 IST</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">3. Prototype Checkpoint (Online)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Working repo + 3-minute demo video</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Jan 04, 2027 · 20:00 IST</span>
+              </div>
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">4. Final Buildathon &amp; Demo Day</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">In-person judging at IITM Research Park</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Jan 10–12, 2027</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right 4 cols: Venue/Map, Organizer, Official Sources -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Venue &amp; Distance</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">IIT Madras Research Park, Taramani, Chennai</p>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">distance</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">320 km from Tiruchirappalli</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hybrid tracks available for remote prototype rounds.</span>
+            </div>
+          </section>
+
+          <section id="official-source" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Official Sources &amp; Verification</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Indexed from 2 corroborating sources. Match score (96%) is personalized to your profile and is independent of source verification.
+            </p>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Devfolio (Primary)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Verified</span>
+              </div>
+              <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">IITM Shaastra Portal</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Verified</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const saveBtn = document.getElementById('btn-save');
+      const saveText = document.getElementById('btn-save-text');
+      let saved = false;
+      saveBtn.addEventListener('click', () => {
+        saved = !saved;
+        saveText.textContent = saved ? 'Saved' : 'Save Opportunity';
+        saveBtn.className = saved
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-secondary-container text-on-secondary-container border border-primary rounded font-label text-label-lg'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface border border-outline-variant rounded hover:bg-surface-container-low font-label text-label-lg';
+      });
+    })();
+  </script>
+
+
+</body></html>

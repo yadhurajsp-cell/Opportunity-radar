@@ -1,0 +1,26 @@
+{
+  "name": "@radar/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./statuses": "./src/statuses.ts",
+    "./format": "./src/format.ts",
+    "./change-text": "./src/change-text.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@radar/core": "workspace:*",
+    "@radar/db": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

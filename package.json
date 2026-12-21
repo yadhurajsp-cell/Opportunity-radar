@@ -1,0 +1,28 @@
+{
+  "name": "ai-opportunity-radar",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @radar/web dev",
+    "build": "pnpm --filter @radar/web build",
+    "start": "pnpm --filter @radar/web start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test:e2e": "pnpm --filter @radar/web test:e2e",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @radar/db generate",
+    "db:migrate": "pnpm --filter @radar/db migrate",
+    "db:seed": "pnpm --filter @radar/db seed",
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
+    "worker": "pnpm --filter @radar/worker start",
+    "discover": "pnpm --filter @radar/worker discover",
+    "enrich": "pnpm --filter @radar/worker enrich",
+    "notify": "pnpm --filter @radar/worker notify",
+    "perf": "pnpm --filter @radar/worker perf",
+    "once": "pnpm --filter @radar/worker once"
+  }
+}

@@ -1,0 +1,17 @@
+# Caddy requests and renews a real certificate for this domain by itself.
+# The only thing it needs from you is that the domain already points at this server.
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# The app sets its own Content-Security-Policy, X-Frame-Options and the rest,
+	# so they are not repeated here. Caddy adds HSTS automatically over HTTPS.
+	reverse_proxy web:3000
+
+	log {
+		output file /data/access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

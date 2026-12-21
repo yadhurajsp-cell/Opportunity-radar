@@ -1,0 +1,88 @@
+# Render blueprint: the web app, the background worker and Postgres, as one deployment.
+#
+# Use it: push this repo to GitHub, then in Render choose New → Blueprint and point it here.
+# Render reads this file, creates all three services, and asks you for the values marked
+# `sync: false` below. Nothing secret is stored in this file.
+#
+# Two things this encodes that are easy to get wrong:
+#   * The worker is a real, always-on process. Without it nothing is ever discovered or emailed.
+#   * Migrations run before each web deploy goes live, so the code and the schema never disagree.
+#
+# Region: Singapore is the closest Render offers to India. Change `region` on all three
+# services together — they must share one, or they cannot talk on the private network.
+
+databases:
+  - name: radar-db
+    databaseName: radar
+    user: radar
+    region: singapore
+    plan: 0.1c-256mb # $6/month. Move to 0.5c-1g ($19) when the catalogue grows.
+    postgresMajorVersion: "16"
+    # PostGIS and pg_trgm are created by migration 0000, which runs on the first deploy.
+    ipAllowList: [] # Reachable only from inside Render's private network.
+
+services:
+  # ---- the website -----------------------------------------------------------
+  - type: web
+    name: radar-web
+    runtime: docker
+    dockerfilePath: ./docker/web.Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: 0.5c-512mb # $7/month. Free instances sleep after 15 minutes and cannot run the worker.
+    healthCheckPath: /api/health
+    # Applies pending migrations before the new version takes traffic. If it fails,
+    # the deploy stops and the old version keeps serving.
+    preDeployCommand: node migrate.mjs
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: radar-db
+          property: connectionString
+      - key: BETTER_AUTH_SECRET
+        generateValue: true # Render generates one and keeps it; never put a secret in this file.
+      - key: BETTER_AUTH_URL
+        sync: false # Your real https address, e.g. https://radar-web.onrender.com
+      - key: SMTP_URL
+        sync: false # smtps://user:password@host:465 — without it the app refuses to start.
+      - key: MAIL_FROM
+        sync: false # e.g. "AI Opportunity Radar <radar@yourdomain.com>"
+      - key: APP_URL
+        sync: false # Same as BETTER_AUTH_URL; used for links inside emails.
+      - key: NODE_ENV
+        value: production
+
+  # ---- the background worker -------------------------------------------------
+  # Discovery, AI enrichment, geocoding, notifications and the daily digest.
+  - type: worker
+    name: radar-worker
+    runtime: docker
+    dockerfilePath: ./docker/worker.Dockerfile
+    dockerContext: .
+    region: singapore
+    plan: 0.5c-512mb # $7/month. There is no free plan for workers.
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: radar-db
+          property: connectionString
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+      # Optional. Leave unset and the source is skipped rather than failing.
+      - key: KAGGLE_USERNAME
+        sync: false
+      - key: KAGGLE_KEY
+        sync: false
+      # Optional: AI enrichment. Without a provider, listings show source facts only.
+      - key: AI_PROVIDER
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

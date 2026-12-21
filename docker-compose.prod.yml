@@ -1,0 +1,112 @@
+# Running the whole thing on one server.
+#
+#   cp .env.production.example .env.production   # then fill it in
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Caddy gets a real HTTPS certificate for DOMAIN automatically and renews it, so there is no
+# certbot to run and nothing to remember. Point your domain's A record at this server first,
+# or the certificate request will fail.
+#
+# Only Caddy is exposed. The app, the worker and the database talk on a private network and
+# publish no ports, so the database cannot be reached from the internet at all.
+
+name: radar
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: "${DOMAIN:?set DOMAIN in .env.production, e.g. radar.example.com}"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates: keep this volume or you will re-request them
+      - caddy-config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgres://radar:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/radar"
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?generate one with openssl rand -base64 48}"
+      BETTER_AUTH_URL: "https://${DOMAIN}"
+      APP_URL: "https://${DOMAIN}"
+      SMTP_URL: "${SMTP_URL:?set SMTP_URL, or nobody can reset a password}"
+      MAIL_FROM: "${MAIL_FROM:?set MAIL_FROM}"
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  # Runs once per deploy, before the app starts. If a migration fails, the app never starts
+  # on a schema it doesn't match.
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    command: ["node", "migrate.mjs"]
+    restart: "no"
+    environment:
+      DATABASE_URL: "postgres://radar:${POSTGRES_PASSWORD}@db:5432/radar"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Discovery, AI enrichment, geocoding, notifications and the daily digest.
+  # Without this, the catalogue never changes and no email is ever sent.
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgres://radar:${POSTGRES_PASSWORD}@db:5432/radar"
+      APP_URL: "https://${DOMAIN}"
+      SMTP_URL: ${SMTP_URL}
+      MAIL_FROM: ${MAIL_FROM}
+      NODE_ENV: production
+      # Optional. Unset means the source is skipped, not that the run fails.
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RADAR_USER_AGENT: ${RADAR_USER_AGENT:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: radar
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar -d radar"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # No `ports:` on purpose. To reach it from your laptop, tunnel over SSH:
+    #   ssh -L 5433:localhost:5432 you@your-server
+    # and then connect to localhost:5433.
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

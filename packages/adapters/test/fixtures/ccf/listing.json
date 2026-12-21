@@ -1,0 +1,37 @@
+{
+ "_note": "Shape of GitHub's GET /repos/{owner}/{repo}/contents/{path} response (documented fields used by the adapter), built from the real repository tree on 2026-12-16. The YAML files beside it are real copies.",
+ "items": [
+  {
+   "name": "aaai.yml",
+   "path": "conference/AI/aaai.yml",
+   "sha": "bd5ad20cef6ca2a20ad2e06abd07e8acbd3de74f",
+   "type": "file",
+   "download_url": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/aaai.yml",
+   "html_url": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/aaai.yml"
+  },
+  {
+   "name": "acl.yml",
+   "path": "conference/AI/acl.yml",
+   "sha": "e0538eacb5fe16c8e11af43aca6d134ab3cd8b70",
+   "type": "file",
+   "download_url": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/acl.yml",
+   "html_url": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/acl.yml"
+  },
+  {
+   "name": "cvpr.yml",
+   "path": "conference/AI/cvpr.yml",
+   "sha": "b6d88585498e425257b5e789c114132d85bbf58f",
+   "type": "file",
+   "download_url": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/cvpr.yml",
+   "html_url": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/cvpr.yml"
+  },
+  {
+   "name": "nips.yml",
+   "path": "conference/AI/nips.yml",
+   "sha": "53c4f08886711ae1f421905cf44f6682690a4a98",
+   "type": "file",
+   "download_url": "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/AI/nips.yml",
+   "html_url": "https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/nips.yml"
+  }
+ ]
+}

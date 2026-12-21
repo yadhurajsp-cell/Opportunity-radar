@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar &amp; Deadlines — AI Opportunity Radar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A12F00',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8410C',
+        'on-primary-container': '#FFF2EE',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B3F5EB',
+        'on-secondary-container': '#003732',
+        'tertiary': '#864700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#4D2600',
+        'accent': '#D97707',
+        'on-accent': '#2A2A2A',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#5C2F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#261814',
+        'surface': '#FFF8F6',
+        'surface-dim': '#EED4CD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF1ED',
+        'surface-container': '#FFE9E3',
+        'surface-container-high': '#FDE3DB',
+        'surface-container-highest': '#F7DDD5',
+        'on-surface': '#261814',
+        'surface-variant': '#FFDBD0',
+        'on-surface-variant': '#5A4139',
+        'outline': '#735850',
+        'outline-variant': '#E2BFB5',
+        'inverse-surface': '#3D2D28',
+        'inverse-on-surface': '#FFEDE8',
+        'inverse-primary': '#FFB59E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } .bg-radar-dots { background-color: #FFF8F6; background-image: radial-gradient(#E2BFB5 1.5px, transparent 1.5px); background-size: 18px 18px; } .bg-reckless-stripe { background-image: repeating-linear-gradient(-45deg, #FFF1ED, #FFF1ED 10px, #FFE9E3 10px, #FFE9E3 20px); } .funky-card { border: 2px solid #261814 !important; box-shadow: 5px 5px 0 0 #261814; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1); } .funky-card:hover { transform: translate(-2px, -2px) rotate(-0.35deg); box-shadow: 8px 8px 0 0 #261814; } .funky-btn { border: 2px solid #261814 !important; box-shadow: 3px 3px 0 0 #261814; transition: transform 100ms ease-out, box-shadow 100ms ease-out; } .funky-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 #261814; } .funky-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #261814; } @keyframes radarPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.72; } } .radar-pulse { animation: radarPing 1.8s cubic-bezier(0.2, 0, 0, 1) infinite; } @media (prefers-reduced-motion: reduce) { .radar-pulse { animation: none; } .funky-card:hover, .funky-btn:hover { transform: none; } }</style>
+</head>
+<body class="bg-radar-dots text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent App Sidebar (verbatim shell parity) -->
+  <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r-2 border-on-surface flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="h-16 px-gutter-md border-b-2 border-on-surface flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0 funky-btn">
+          <span class="material-symbols-outlined text-[18px] radar-pulse" aria-hidden="true">radar</span>
+        </span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">AI Opportunity Radar</span>
+      </div>
+
+      <nav aria-label="Application" class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../explore-opportunities/ExploreOpportunities.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-lg">Explore</span>
+        </a>
+        <a href="../saved-opportunities/SavedOpportunities.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-lg">Saved</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-surface-container text-on-surface-variant rounded font-mono text-mono-sm tabular-nums">7</span>
+        </a>
+        <a href="../deadlines/Deadlines.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-secondary-container text-on-secondary-container border-2 border-on-surface font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Deadlines</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-warning-container text-on-warning-container rounded font-mono text-mono-sm tabular-nums">3</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-primary text-on-primary rounded font-mono text-mono-sm tabular-nums">4</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t-2 border-on-surface flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container border-2 border-on-surface flex items-center justify-center font-label text-label-md shrink-0">AK</div>
+      <div class="min-w-0">
+        <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya Krishnan</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Tech CSE · Year 3</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Header (verbatim shell parity) -->
+    <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b-2 border-on-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Calendar &amp; Deadlines</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-secondary-container border-2 border-on-surface rounded">
+          <span class="material-symbols-outlined text-[16px] text-on-secondary-container" aria-hidden="true">schedule</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">IST (UTC+05:30) · Tracked Events</span>
+        </div>
+        <a href="../saved-opportunities/SavedOpportunities.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface rounded hover:bg-surface-container-low funky-btn">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Saved (7)</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Urgency Legend & View Toggle Bar -->
+      <section class="bg-surface-container-lowest rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md funky-card">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Urgency:</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container rounded font-label text-label-sm">Closing &lt; 72h (3)</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-tertiary-container text-on-tertiary-container rounded font-label text-label-sm">4–7 Days (2)</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container text-on-surface-variant rounded font-label text-label-sm">8+ Days (4)</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">December 2026</span>
+          <!-- Calendar / List View Toggle -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Deadline view mode" class="inline-flex items-center p-gutter-xs bg-surface-container-low border border-outline-variant rounded">
+              <button role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_view_month</span>
+                <span data-design-text-token="label-md">Calendar</span>
+              </button>
+              <button role="tab" id="tab-list" aria-selected="false" aria-controls="panel-list" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+                <span data-design-text-token="label-md">List</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calendar View Panel -->
+      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" class="bg-surface-container-lowest rounded-md overflow-hidden funky-card">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 border-b border-outline-variant bg-surface-container-low">
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Mon</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Tue</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Wed</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Thu</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Fri</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Sat</div>
+          <div class="px-gutter-sm py-gutter-xs font-label text-label-md text-on-surface-variant">Sun</div>
+        </div>
+
+        <!-- Calendar Grid (Dec 14 – Dec 27 + Jan preview) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 divide-x divide-y divide-outline-variant">
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs bg-surface-container-low/40">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">14</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs bg-surface-container-low/40">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">15</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs bg-secondary-container/25">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary font-semibold">16</span>
+              <span class="px-gutter-xs py-0.5 bg-primary text-on-primary rounded font-label text-label-sm">Today</span>
+            </div>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">17</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">18</span>
+            <a href="../event-detail/EventDetail.html" class="p-gutter-xs bg-warning-container text-on-warning-container rounded font-label text-label-sm hover:opacity-90">
+              Idea: NIT Trichy Hack
+            </a>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">19</span>
+            <a href="../event-detail/EventDetail.html" class="p-gutter-xs bg-warning-container text-on-warning-container rounded font-label text-label-sm hover:opacity-90">
+              Reg: Agentic Buildathon
+            </a>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">20</span>
+          </div>
+
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">21</span>
+            <span class="p-gutter-xs bg-secondary-container text-on-secondary-container rounded font-label text-label-sm">Event: NIT Trichy Day 1</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">22</span>
+            <span class="p-gutter-xs bg-secondary-container text-on-secondary-container rounded font-label text-label-sm">Pitch: NIT Trichy Demo</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">23</span>
+            <a href="../event-detail/EventDetail.html" class="p-gutter-xs bg-tertiary-container text-on-tertiary-container rounded font-label text-label-sm hover:opacity-90">
+              Prototype: CV Challenge
+            </a>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">24</span>
+            <a href="../event-detail/EventDetail.html" class="p-gutter-xs bg-tertiary-container text-on-tertiary-container rounded font-label text-label-sm hover:opacity-90">
+              Abstract: Agentic Build
+            </a>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">25</span>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">26</span>
+            <a href="../event-detail/EventDetail.html" class="p-gutter-xs bg-surface-container text-on-surface-variant rounded font-label text-label-sm hover:bg-surface-container-high">
+              Reg: IISc Symposium
+            </a>
+          </div>
+          <div class="min-h-[110px] p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">27</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- List View Panel -->
+      <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+        <!-- Urgent (< 72h) -->
+        <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-warning-container/25">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-gutter-sm py-gutter-xs rounded">Idea Submission</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Registered</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">NIT Trichy GenAI Campus Hack</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2-slide architecture pitch · Source: University Portal</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">Dec 18 · 2d left</span>
+            <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-warning-container/25">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-gutter-sm py-gutter-xs rounded">Registration Deadline</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs rounded">Interested</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agentic Systems Buildathon</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Team registration &amp; GitHub handles · Source: Devfolio</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">Dec 19 · 3d left</span>
+            <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+          </div>
+        </div>
+
+        <!-- 4-7 Days -->
+        <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-tertiary-container bg-tertiary-container px-gutter-sm py-gutter-xs rounded">Prototype Deadline</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Participating</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">South India CV Challenge</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Baseline model weights &amp; inference script · Source: Kaggle</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-tertiary tabular-nums">Dec 23 · 7d left</span>
+            <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Inspect</a>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-tertiary-container bg-tertiary-container px-gutter-sm py-gutter-xs rounded">Abstract Submission</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs rounded">Interested</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agentic Systems Buildathon</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2-page PDF architecture abstract · Source: Devfolio</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-tertiary tabular-nums">Dec 24 · 8d left</span>
+            <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Inspect</a>
+          </div>
+        </div>
+
+        <!-- 8+ Days -->
+        <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs rounded">Final Submission &amp; Presentation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Registered</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agentic Systems Buildathon — Demo Day</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Final repo freeze &amp; in-person pitch at IITM Research Park</p>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">Jan 10–12, 2027</span>
+            <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Inspect</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const calBtn = document.getElementById('tab-calendar');
+      const listBtn = document.getElementById('tab-list');
+      const calPanel = document.getElementById('panel-calendar');
+      const listPanel = document.getElementById('panel-list');
+
+      function setMode(mode) {
+        const isCal = mode === 'calendar';
+        calBtn.setAttribute('aria-selected', String(isCal));
+        listBtn.setAttribute('aria-selected', String(!isCal));
+        calBtn.className = isCal
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md';
+        listBtn.className = !isCal
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md';
+        if (isCal) {
+          calPanel.removeAttribute('hidden');
+          listPanel.setAttribute('hidden', '');
+        } else {
+          listPanel.removeAttribute('hidden');
+          calPanel.setAttribute('hidden', '');
+        }
+      }
+
+      calBtn.addEventListener('click', () => setMode('calendar'));
+      listBtn.addEventListener('click', () => setMode('list'));
+    })();
+  </script>
+
+
+</body></html>

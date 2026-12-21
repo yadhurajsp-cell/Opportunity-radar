@@ -1,0 +1,315 @@
+{
+  "success": true,
+  "message": "Event listing",
+  "data": {
+    "flagshipEvents": [
+      {
+        "_id": "6acdd86333dcbd6a9ae92b88",
+        "eventUrl": "nest3",
+        "title": "NEST 3.0",
+        "tags": {
+          "mode": {
+            "value": "HYBRID",
+            "isHidden": false
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 1,
+            "max": 1,
+            "isHidden": true
+          },
+          "impressions": {
+            "value": 384,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 104,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": true
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER00000008/1797347008494-Novartishomepage.webp",
+        "flag": "FLAGSHIP",
+        "registrationStart": "2026-12-15T12:00:00.000Z",
+        "registrationEnd": "2027-01-24T18:29:00.000Z",
+        "customEventUrl": ""
+      },
+      {
+        "_id": "6b058af431468ea8315334fb",
+        "eventUrl": "agentic-architect-accelerator-in",
+        "title": "Agentic Architect Accelerator India",
+        "tags": {
+          "mode": {
+            "value": "VIRTUAL",
+            "isHidden": false
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 1,
+            "max": 1,
+            "isHidden": false
+          },
+          "impressions": {
+            "value": 7217,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 1472,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": true,
+            "value": "VIRTUAL"
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER02234365/1796796609553-squaresizeAC.webp",
+        "flag": "FLAGSHIP",
+        "registrationStart": "2026-12-07T18:30:00.000Z",
+        "registrationEnd": "2027-01-31T13:02:00.000Z",
+        "customEventUrl": ""
+      },
+      {
+        "_id": "6aed817f31468ea8310e45e5",
+        "eventUrl": "irys_hackathon",
+        "title": "IRYS Presents Prove & Build",
+        "tags": {
+          "mode": {
+            "value": "HYBRID",
+            "isHidden": true
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 1,
+            "max": 1,
+            "isHidden": true
+          },
+          "impressions": {
+            "value": 1309,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 599,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": true
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER02234365/1797235050665-homepagebannerlsr2.webp",
+        "flag": "FLAGSHIP",
+        "registrationStart": "2026-11-17T23:27:00.000Z",
+        "registrationEnd": "2027-01-01T07:27:00.000Z",
+        "customEventUrl": "https://hack2skill.com/event/irys_hackathon/?utm_source=hack2skill&utm_medium=homepage"
+      },
+      {
+        "_id": "6accc56533dcbd6a9ae74556",
+        "eventUrl": "watchfacedesignchallenge2026",
+        "title": "Watch Face Design Challenge 2026",
+        "tags": {
+          "mode": {
+            "value": "VIRTUAL",
+            "isHidden": false
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 1,
+            "max": 1,
+            "isHidden": false
+          },
+          "impressions": {
+            "value": 10197,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 6366,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": true,
+            "value": "VIRTUAL"
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER02234365/1793165545453-Image20261028110026189.webp",
+        "flag": "FLAGSHIP",
+        "registrationStart": "2026-10-28T05:27:00.000Z",
+        "registrationEnd": "2026-12-06T18:29:00.000Z",
+        "customEventUrl": "https://hack2skill.com/event/watchfacedesignchallenge2026/?utm_source=hack2skill&utm_medium=homepage"
+      }
+    ],
+    "communityEvents": [
+      {
+        "_id": "67b5a4dd6c3664e409d994e7",
+        "eventUrl": "codeverse2025",
+        "title": "Codeverse2025",
+        "tags": {
+          "mode": {
+            "value": "IN_PERSON",
+            "isHidden": false
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 2,
+            "max": 4,
+            "isHidden": false
+          },
+          "impressions": {
+            "value": 1276,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 445,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": true,
+            "value": "IN_PERSON"
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER01484786/1779688663030-Codeverse2025.webp",
+        "flag": "COMMUNITY",
+        "registrationStart": "2025-02-19T05:30:00.000Z",
+        "registrationEnd": "2025-02-25T07:30:00.000Z",
+        "customEventUrl": ""
+      },
+      {
+        "_id": "6a896f891ebecc4981476412",
+        "eventUrl": "fit_fest-hackathon-2026",
+        "title": "FIT-FEST 2026 HACKATHON",
+        "tags": {
+          "mode": {
+            "value": "IN_PERSON",
+            "isHidden": false
+          },
+          "ticket": {
+            "value": "FREE",
+            "isHidden": false
+          },
+          "teamSize": {
+            "min": 1,
+            "max": 1,
+            "isHidden": false
+          },
+          "impressions": {
+            "value": 3533,
+            "isHidden": true
+          },
+          "registrations": {
+            "value": 1006,
+            "isHidden": true
+          },
+          "age": {
+            "min": 16,
+            "max": 65,
+            "isHidden": true
+          },
+          "technology": {
+            "value": [],
+            "isHidden": true
+          },
+          "region": {
+            "value": [],
+            "isHidden": true
+          },
+          "finale": {
+            "isHidden": false,
+            "value": "IN_PERSON"
+          }
+        },
+        "status": "APPROVED",
+        "thumbnail": "https://storage.googleapis.com/vision-hack2skill-production/innovator/USER01484786/1788331112161-WhatsAppImage20260902at12.05.39.webp",
+        "flag": "COMMUNITY",
+        "registrationStart": "2026-08-25T09:44:00.000Z",
+        "registrationEnd": "2026-09-25T14:29:00.000Z",
+        "customEventUrl": ""
+      }
+    ]
+  },
+  "_note": "Recorded from https://hack2skill.com/api/v1/innovator/public/event/list on 2026-12-17. Real records, unmodified; a subset of the full listing (4 flagship + 2 community)."
+}

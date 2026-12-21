@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+/*
+  Signal Grid: the AI Opportunity Radar design system.
+  Source: docs/design/stitch/DESIGN_SYSTEM.md (Google Stitch export).
+  Token names match the Stitch screens, so classes from docs/design/stitch/*.html
+  (bg-surface-container-low, text-on-surface-variant, px-gutter-md, text-mono-sm …) work here unchanged.
+*/
+@theme {
+  --font-display: "Rubik Variable", "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Rubik Variable", "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-sans);
+  --font-mono: "Spline Sans Mono Variable", "Spline Sans Mono", ui-monospace, monospace;
+
+  --color-primary: #a12f00;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #c8410c;
+  --color-on-primary-container: #fff2ee;
+  --color-secondary: #006a61;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #b3f5eb;
+  --color-on-secondary-container: #003732;
+  --color-tertiary: #864700;
+  --color-tertiary-container: #ffede3;
+  --color-on-tertiary-container: #4d2600;
+  --color-accent: #d97707;
+  --color-success: #146c2e;
+  --color-success-container: #e6f4ea;
+  --color-on-success-container: #0d4e20;
+  --color-warning: #9a4d00;
+  --color-warning-container: #fff3e0;
+  --color-on-warning-container: #5c2f00;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #fff8f6;
+  --color-surface: #fff8f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fff1ed;
+  --color-surface-container: #ffe9e3;
+  --color-surface-container-high: #fde3db;
+  --color-surface-container-highest: #f7ddd5;
+  --color-on-surface: #261814;
+  --color-on-surface-variant: #5a4139;
+  --color-outline: #735850;
+  --color-outline-variant: #e2bfb5;
+  --color-inverse-surface: #3d2d28;
+  --color-inverse-on-surface: #ffede8;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 54px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+
+  --animate-marquee: marquee-scroll 28s linear infinite;
+  --animate-radar-ping: radar-ping 1.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes radar-ping {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.22);
+      opacity: 0.72;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
+  }
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature pieces of the Signal Grid look. */
+@layer components {
+  /* Dotted "radar grid" page background. */
+  .bg-radar-dots {
+    background-color: var(--color-surface);
+    background-image: radial-gradient(var(--color-outline-variant) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+  /* Sticker card: dark 2px outline with a hard offset shadow. */
+  .funky-card {
+    border: 2px solid var(--color-on-surface);
+    box-shadow: 5px 5px 0 0 var(--color-on-surface);
+    transition:
+      transform 140ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .funky-card-hover:hover {
+    transform: translate(-2px, -2px) rotate(-0.35deg);
+    box-shadow: 8px 8px 0 0 var(--color-on-surface);
+  }
+  .funky-btn {
+    border: 2px solid var(--color-on-surface);
+    box-shadow: 3px 3px 0 0 var(--color-on-surface);
+    transition:
+      transform 100ms ease-out,
+      box-shadow 100ms ease-out,
+      background-color 120ms ease-out;
+  }
+  .funky-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 0 var(--color-on-surface);
+  }
+  .funky-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-on-surface);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-radar-ping {
+    animation: none !important;
+  }
+  .funky-card-hover:hover,
+  .funky-btn:hover:not(:disabled),
+  .funky-btn:active:not(:disabled) {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* ---------- Map (Leaflet) in the Signal Grid style ---------- */
+/* Not in a cascade layer on purpose: Leaflet's own CSS is unlayered and would otherwise win. */
+.radar-map,
+.radar-map.leaflet-container {
+  background: var(--color-surface-container-low);
+  font-family: var(--font-sans);
+}
+/* Warm, muted base map so coral pins and mint circles stand out. */
+.radar-map .radar-tiles {
+  filter: grayscale(1) sepia(0.28) saturate(1.5) hue-rotate(-14deg) brightness(1.05) contrast(0.9);
+}
+.radar-map .leaflet-control-zoom {
+  border: 2px solid var(--color-on-surface);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 0 var(--color-on-surface);
+  overflow: hidden;
+}
+.radar-map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-lowest);
+  border-bottom: 2px solid var(--color-on-surface);
+  font-weight: 700;
+}
+.radar-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+.radar-map .leaflet-control-zoom a:hover {
+  background: var(--color-secondary-container);
+}
+.radar-map .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-top-right-radius: 6px;
+  padding: 2px 8px;
+}
+.radar-map .leaflet-control-attribution a {
+  color: var(--color-primary);
+}
+
+/* Event pin: coral teardrop with the hard offset shadow of the cards. */
+.radar-pin-wrap {
+  background: none;
+  border: 0;
+}
+.radar-pin {
+  position: relative;
+  width: 34px;
+  height: 44px;
+  transition: transform 120ms ease;
+}
+.radar-pin-wrap:hover .radar-pin,
+.radar-pin-wrap:focus-visible .radar-pin {
+  transform: translateY(-3px);
+}
+.radar-pin-head {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--color-primary);
+  border: 2px solid var(--color-on-surface);
+  box-shadow: -3px 3px 0 0 var(--color-on-surface);
+  display: grid;
+  place-items: center;
+}
+.radar-pin-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-on-surface);
+}
+.radar-pin-count {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border: 2px solid var(--color-on-surface);
+  font: 700 11px/16px var(--font-mono);
+  text-align: center;
+}
+
+/* Saved place: label chip at the centre of its circle. */
+.radar-place {
+  background: none;
+  border: 0;
+}
+/* Sits on the bottom edge of the radius circle, centred. */
+.radar-place-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 2px 8px 2px 2px;
+  border-radius: 999px;
+  background: var(--color-surface-container-lowest);
+  border: 2px solid var(--color-on-surface);
+  box-shadow: 2px 2px 0 0 var(--color-on-surface);
+  font: 600 11px/16px var(--font-mono);
+  color: var(--color-on-surface);
+}
+.radar-place-centre {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  border: 2px solid var(--color-on-surface);
+}
+.radar-place-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  border: 2px solid var(--color-on-surface);
+}
+
+/* Popup: a small card. */
+.radar-popup .leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 2px solid var(--color-on-surface);
+  box-shadow: 5px 5px 0 0 var(--color-on-surface);
+  background: var(--color-surface-container-lowest);
+  padding: 0;
+}
+.radar-popup .leaflet-popup-content {
+  margin: 0;
+  width: min(290px, 72vw) !important;
+}
+.radar-popup .leaflet-popup-tip {
+  border: 2px solid var(--color-on-surface);
+  box-shadow: none;
+}
+.radar-popup a.leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  color: var(--color-on-surface-variant);
+}
+.radar-popup-body {
+  max-height: 320px;
+  overflow: auto;
+}
+.radar-popup-kicker {
+  margin: 0;
+  padding: 10px 14px 0;
+  font: 600 11px/16px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-on-surface-variant);
+}
+.radar-popup-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+.radar-popup-item:last-child {
+  border-bottom: 0;
+}
+.radar-popup-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 14px;
+}
+.radar-popup-title {
+  margin: 0;
+  font: 600 15px/20px var(--font-headline);
+  color: var(--color-on-surface);
+}
+.radar-popup-match {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 2px solid var(--color-on-surface);
+  background: var(--color-secondary-container);
+  font: 700 11px/16px var(--font-mono);
+  transform: rotate(3deg);
+}
+.radar-popup-meta,
+.radar-popup-deadline,
+.radar-popup-note {
+  margin: 4px 0 0 !important;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+.radar-popup-deadline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.radar-popup-note {
+  color: var(--color-tertiary);
+}
+.radar-popup-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--color-on-surface);
+  box-shadow: 2px 2px 0 0 var(--color-on-surface);
+  background: var(--color-primary);
+  color: var(--color-on-primary) !important;
+  font: 600 12px/18px var(--font-sans);
+  text-decoration: none;
+}
+.radar-popup-link:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--color-on-surface);
+}

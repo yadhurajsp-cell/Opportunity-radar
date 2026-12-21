@@ -1,0 +1,63 @@
+{
+  "_note": "Recorded from https://hack2skill.com/api/v1/event/<slug>/event-details on 2026-12-17, for the six events in event-list.json. These are the fields extractDetail() pulls out, with their real values; `about` is the About section's HTML converted to text and cut to 1100 characters to keep the fixture small. Note the Lorem ipsum title descriptions and the two unusable prizes: that is what the source really returns.",
+  "nest3": {
+    "type": "HACKATHON",
+    "submissionStart": "2026-12-16T04:30:00.000Z",
+    "submissionEnd": "2027-01-31T18:29:00.000Z",
+    "prize": "Coming Soon!",
+    "currency": "INR",
+    "eligibility": "",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": "Innovation challenge · College students across India Build it. Prove it. Pitch it. Solve a real Novartis problem with AI, then pitch it in Hyderabad to Leadership. 1 Idea 2 Prototype 3 Mentorship 4 Pitch Build it. Prove it. Pitch it. AI-powered Real Novartis problems Mentorship Hyderabad finale Top 3 winners Top 15 Pitch in Finale Top 150 Build Prototype 4 weeks for building prototype 3 submissions with live score and feedback"
+  },
+  "agentic-architect-accelerator-in": {
+    "type": "EVENT",
+    "submissionStart": null,
+    "submissionEnd": null,
+    "prize": "",
+    "currency": "INR",
+    "eligibility": "",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": ""
+  },
+  "irys_hackathon": {
+    "type": "HACKATHON",
+    "submissionStart": "2026-12-10T18:30:00.000Z",
+    "submissionEnd": "2027-01-01T18:29:00.000Z",
+    "prize": "",
+    "currency": "INR",
+    "eligibility": "",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": "Build. Research. Create. Get Noticed. Great ideas go beyond writing code—they start with spotting the right problems, building meaningful solutions, and getting your work noticed. The Irys AI Olympiad is a competition for builders, researchers, creators, and innovators to turn ideas into real-world impact. Whether you ship applications, publish deep-dive research, or contribute to open source, show us what you can create and how far you can take it. Irys Access Explore & Compare: We will provide you with the Irys interface—feel free to test it, compare it with other AI tools, and share your findings with us. Irys Interface Provided No Coding Required Global Recognition"
+  },
+  "watchfacedesignchallenge2026": {
+    "type": "HACKATHON",
+    "submissionStart": null,
+    "submissionEnd": null,
+    "prize": "",
+    "currency": "INR",
+    "eligibility": "",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": "Welcome to the Watch Face Design Challenge — a premier design initiative powered by Hack2skill. Design Time Your Way The Titan Watch Face Design Challenge 2026 invites you to create an original, innovative and user-friendly smartwatch face. Bring your creativity to the wrist and explore new ways to make time look and feel better. More than a design competition, the Watch Face Design Challenge is an opportunity to shape the future of everyday human-computer interaction."
+  },
+  "codeverse2025": {
+    "type": "HACKATHON",
+    "submissionStart": null,
+    "submissionEnd": null,
+    "prize": "1 Lakh Rupees",
+    "currency": "INR",
+    "eligibility": "1st to 4th year students from any engineering branch.",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": "🚀 CodeVerse Hackathon 2025 – Innovate, Build, Conquer! 🌍💡 Get ready to code, collaborate, and compete at CodeVerse Hackathon 2025 , a 24-hour coding marathon hosted at Don Bosco Institute of Technology (DBIT), Mumbai , as part of Colosseum 2025 Tech Fest ! This is your chance to build impactful solutions , solve real-world industry challenges , and showcase your skills in an intense, fast-paced environment."
+  },
+  "fit_fest-hackathon-2026": {
+    "type": "HACKATHON",
+    "submissionStart": null,
+    "submissionEnd": null,
+    "prize": "Exciting prizes, certificates, recognition, and opportunities for outstanding projects. Final prize details will be announced soon.",
+    "currency": "INR",
+    "eligibility": "Open to college and university students, developers, innovators, and technology enthusiasts from all branches and academic years. Participation is strictly individual (solo). Each participant will independently develop and submit their own project.",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "about": "HACKATHON X FIT-FEST 2026 is a national-level solo innovation hackathon designed for students, developers, innovators, and technology enthusiasts to transform ideas into impactful technology solutions. Participants will receive a real-world challenge and problem statement on Hackathon Day and will work independently to analyse the problem, develop their idea, build a solution, and submit their project within the given time. The hackathon encourages creativity, problem-solving, innovation, rapid development, and practical implementation across AI, software development, automation, web and mobile applications, cybersecurity, cloud, and emerging technologies."
+  }
+}

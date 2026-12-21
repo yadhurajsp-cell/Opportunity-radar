@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Opportunities — AI Opportunity Radar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A12F00',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C8410C',
+        'on-primary-container': '#FFF2EE',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B3F5EB',
+        'on-secondary-container': '#003732',
+        'tertiary': '#864700',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE3',
+        'on-tertiary-container': '#4D2600',
+        'accent': '#D97707',
+        'on-accent': '#2A2A2A',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#5C2F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#261814',
+        'surface': '#FFF8F6',
+        'surface-dim': '#EED4CD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF1ED',
+        'surface-container': '#FFE9E3',
+        'surface-container-high': '#FDE3DB',
+        'surface-container-highest': '#F7DDD5',
+        'on-surface': '#261814',
+        'surface-variant': '#FFDBD0',
+        'on-surface-variant': '#5A4139',
+        'outline': '#735850',
+        'outline-variant': '#E2BFB5',
+        'inverse-surface': '#3D2D28',
+        'inverse-on-surface': '#FFEDE8',
+        'inverse-primary': '#FFB59E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rubik:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; } .bg-radar-dots { background-color: #FFF8F6; background-image: radial-gradient(#E2BFB5 1.5px, transparent 1.5px); background-size: 18px 18px; } .bg-reckless-stripe { background-image: repeating-linear-gradient(-45deg, #FFF1ED, #FFF1ED 10px, #FFE9E3 10px, #FFE9E3 20px); } .funky-card { border: 2px solid #261814 !important; box-shadow: 5px 5px 0 0 #261814; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1); } .funky-card:hover { transform: translate(-2px, -2px) rotate(-0.35deg); box-shadow: 8px 8px 0 0 #261814; } .funky-btn { border: 2px solid #261814 !important; box-shadow: 3px 3px 0 0 #261814; transition: transform 100ms ease-out, box-shadow 100ms ease-out; } .funky-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 #261814; } .funky-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 #261814; } @keyframes radarPing { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.72; } } .radar-pulse { animation: radarPing 1.8s cubic-bezier(0.2, 0, 0, 1) infinite; } @media (prefers-reduced-motion: reduce) { .radar-pulse { animation: none; } .funky-card:hover, .funky-btn:hover { transform: none; } }</style>
+</head>
+<body class="bg-radar-dots text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent App Sidebar (verbatim shell parity) -->
+  <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r-2 border-on-surface flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="h-16 px-gutter-md border-b-2 border-on-surface flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0 funky-btn">
+          <span class="material-symbols-outlined text-[18px] radar-pulse" aria-hidden="true">radar</span>
+        </span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">AI Opportunity Radar</span>
+      </div>
+
+      <nav aria-label="Application" class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../explore-opportunities/ExploreOpportunities.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-secondary-container text-on-secondary-container border-2 border-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-lg">Explore</span>
+        </a>
+        <a href="../saved-opportunities/SavedOpportunities.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-lg">Saved</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-surface-container text-on-surface-variant rounded font-mono text-mono-sm tabular-nums">7</span>
+        </a>
+        <a href="../deadlines/Deadlines.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Deadlines</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-warning-container text-on-warning-container rounded font-mono text-mono-sm tabular-nums">3</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs bg-primary text-on-primary rounded font-mono text-mono-sm tabular-nums">4</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t-2 border-on-surface flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container border-2 border-on-surface flex items-center justify-center font-label text-label-md shrink-0">AK</div>
+      <div class="min-w-0">
+        <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ananya Krishnan</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Tech CSE · Year 3</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Header (verbatim shell parity) -->
+    <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b-2 border-on-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Explore Opportunities</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-secondary-container border-2 border-on-surface rounded">
+          <span class="material-symbols-outlined text-[16px] text-on-secondary-container" aria-hidden="true">my_location</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">Tiruchirappalli · Bengaluru (250 km) + Online</span>
+        </div>
+        <a href="../saved-opportunities/SavedOpportunities.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface rounded hover:bg-surface-container-low funky-btn">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Saved (7)</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Prominent Search + Sort + List/Map Toggle Bar -->
+      <section class="bg-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-md funky-card">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+            <input id="explore-search" type="search" placeholder="Search hackathons, LLMs, AI Agents, organizers, or cities..." class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded text-body-md font-body focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Sort:</span>
+              <select aria-label="Sort opportunities" class="px-gutter-sm py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded font-label text-label-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Best Match</option>
+                <option>Nearest Deadline</option>
+                <option>Closest Distance</option>
+                <option>Recently Discovered</option>
+              </select>
+            </label>
+
+            <!-- List / Map Toggle -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+              <div role="tablist" aria-label="View mode" class="inline-flex items-center p-gutter-xs bg-surface-container-low border border-outline-variant rounded">
+                <button role="tab" id="view-list-btn" aria-selected="true" aria-controls="panel-list" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+                  <span data-design-text-token="label-md">List</span>
+                </button>
+                <button role="tab" id="view-map-btn" aria-selected="false" aria-controls="panel-map" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">map</span>
+                  <span data-design-text-token="label-md">Map</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active:</span>
+            <span class="px-gutter-sm py-gutter-xs bg-secondary-container/70 text-on-secondary-container rounded font-label text-label-sm">Locations: Tiruchirappalli + Bengaluru (250 km)</span>
+            <span class="px-gutter-sm py-gutter-xs bg-secondary-container/70 text-on-secondary-container rounded font-label text-label-sm">Global Online: Included</span>
+            <span class="px-gutter-sm py-gutter-xs bg-secondary-container/70 text-on-secondary-container rounded font-label text-label-sm">Registration: Open</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Showing 4 of 42 sample results</span>
+        </div>
+      </section>
+
+      <!-- Filters Sidebar + Results Area -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Advanced Filters Sidebar (3 cols) -->
+        <aside class="lg:col-span-3 bg-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-md funky-card">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Filters</h2>
+            <button type="button" class="font-label text-label-md text-primary hover:underline">Reset</button>
+          </div>
+
+          <!-- Format -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Format</span>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Online (Global)
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Offline
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Hybrid
+            </label>
+          </div>
+
+          <!-- Radius -->
+          <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Offline Radius</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">250 km</span>
+            </div>
+            <input type="range" min="25" max="500" value="250" aria-label="Offline search radius in km" class="w-full accent-primary">
+          </div>
+
+          <!-- Category -->
+          <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Category</span>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Hackathons
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> AI/ML Competitions
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Research &amp; Symposia
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Workshops &amp; Meetups
+            </label>
+          </div>
+
+          <!-- Topics -->
+          <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Topics</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container text-on-secondary-container border border-primary/30 rounded font-label text-label-sm">LLMs</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container text-on-secondary-container border border-primary/30 rounded font-label text-label-sm">AI Agents</span>
+              <span class="px-gutter-sm py-gutter-xs bg-secondary-container text-on-secondary-container border border-primary/30 rounded font-label text-label-sm">RAG</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">MLOps</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">Computer Vision</span>
+              <span class="px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">Robotics</span>
+            </div>
+          </div>
+
+          <!-- Eligibility & Cost -->
+          <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Eligibility &amp; Cost</span>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Undergraduate eligible
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Free entry only
+            </label>
+            <label class="flex items-center gap-gutter-sm text-body-sm font-body text-on-surface-variant">
+              <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary"> Prize pool disclosed
+            </label>
+          </div>
+        </aside>
+
+        <!-- Results Column (9 cols) -->
+        <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+          <!-- List Panel -->
+          <div id="panel-list" role="tabpanel" aria-labelledby="view-list-btn" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full funky-card">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Hackathon</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">96% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Verified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Agentic Systems Buildathon</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">IIT Madras Research Park · Hybrid · Chennai (320 km)</p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">AI Agents</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">RAG</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">LLMs</span>
+                </div>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Reg deadline: Dec 19 (3d left)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Event: Jan 10–12</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Eligibility: Undergraduates &amp; PG · Free · Prize: ₹2,50,000</p>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Source: Devfolio</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Save</button>
+                  <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full funky-card">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Competition</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">91% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Verified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Open RAG Retrieval Benchmark</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Global AI Collective · Online · Global</p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">RAG</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">NLP</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">LLMs</span>
+                </div>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reg deadline: Jan 04 (19d left)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Event: Jan 05–20</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Eligibility: Open to All · Free · Prize: $5,000 + GPU credits</p>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Source: Hugging Face</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Save</button>
+                  <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Card 3 (Demonstrates Undisclosed + Source Pending vs Match Score) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full funky-card">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Research</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">89% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-gutter-sm py-gutter-xs rounded">Unverified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">IISc Winter ML Research Symposium</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">IISc Bengaluru · Offline · Bengaluru (0 km)</p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">Deep Learning</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">NLP</span>
+                </div>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Reg deadline: Dec 26 (10d left)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Event: Jan 18</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Eligibility: CS/AI Students · Fee: Undisclosed · Prize: Undisclosed</p>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Source: LinkedIn + IISc</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Save</button>
+                  <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full funky-card">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-secondary-container px-gutter-sm py-gutter-xs rounded">Hackathon</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded tabular-nums">85% Match</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded">Verified</span>
+                  </div>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">NIT Trichy GenAI Campus Hack</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">NIT Tiruchirappalli · Offline · 4 km</p>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">Generative AI</span>
+                  <span class="px-gutter-xs py-0.5 bg-surface-container-low border border-outline-variant rounded font-label text-label-sm text-on-surface-variant">Computer Vision</span>
+                </div>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs border-t border-outline-variant/60 pt-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">Reg deadline: Dec 18 (2d left)</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Event: Dec 21–22</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Eligibility: Undergraduates · Free · Prize: ₹75,000</p>
+              </div>
+
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Source: University Portal</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Save</button>
+                  <a href="../event-detail/EventDetail.html" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-label text-label-md hover:bg-primary-container">Inspect</a>
+                </div>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Map Panel (Interactive Toggle) -->
+          <div id="panel-map" role="tabpanel" aria-labelledby="view-map-btn" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Regional Radar View (250 km)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Showing offline/hybrid events around Tiruchirappalli and Bengaluru</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">14 Global Online events also active</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="bg-surface-container-lowest border border-primary rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ZONE 01 · BENGALURU</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">16 Events within 250 km</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">IISc Symposium, PyData MLOps, BLR Agents Meetup</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-primary rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ZONE 02 · TIRUCHIRAPPALLI</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">12 Events within 250 km</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">NIT Trichy GenAI Hack, Coimbatore Robotics</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">GLOBAL · ONLINE</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">14 Global Online Events</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Open RAG Benchmark, HF Agents Sprint</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Pagination" class="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-sm flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Page 1 of 7</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface-variant opacity-50 cursor-not-allowed">Previous</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs bg-primary text-on-primary rounded font-mono text-mono-sm">1</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-mono text-mono-sm text-on-surface hover:bg-surface-container-low">2</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-mono text-mono-sm text-on-surface hover:bg-surface-container-low">3</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs border border-outline-variant rounded font-label text-label-md text-on-surface hover:bg-surface-container-low">Next</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const listBtn = document.getElementById('view-list-btn');
+      const mapBtn = document.getElementById('view-map-btn');
+      const listPanel = document.getElementById('panel-list');
+      const mapPanel = document.getElementById('panel-map');
+
+      function setView(mode) {
+        const isList = mode === 'list';
+        listBtn.setAttribute('aria-selected', String(isList));
+        mapBtn.setAttribute('aria-selected', String(!isList));
+        listBtn.className = isList
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md';
+        mapBtn.className = !isList
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-label text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface rounded font-label text-label-md';
+        if (isList) {
+          listPanel.removeAttribute('hidden');
+          mapPanel.setAttribute('hidden', '');
+        } else {
+          mapPanel.removeAttribute('hidden');
+          listPanel.setAttribute('hidden', '');
+        }
+      }
+
+      listBtn.addEventListener('click', () => setView('list'));
+      mapBtn.addEventListener('click', () => setView('map'));
+    })();
+  </script>
+
+
+</body></html>

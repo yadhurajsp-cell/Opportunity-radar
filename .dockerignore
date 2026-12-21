@@ -1,0 +1,27 @@
+# Never let secrets or local state into an image.
+.env
+.env.*
+!.env.example
+
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+.git
+.github
+
+# Test and development output
+coverage
+**/coverage
+playwright-report
+**/playwright-report
+test-results
+**/test-results
+**/.turbo
+
+# Not needed at runtime
+docs
+*.md
+!README.md
