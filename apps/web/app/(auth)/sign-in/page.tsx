@@ -1,74 +1,20 @@
-"use client";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
-import { authClient } from "@/lib/auth-client";
-import { Button } from "@/components/ui/button";
-import { Alert, Field, Input } from "@/components/ui/form";
-import { AuthHeading, PasswordInput } from "@/components/auth/password-input";
+import { Suspense } from "react";
+import { env } from "@/lib/env";
+import { googleCredentials } from "@/lib/deployment-checks";
+import { SignInForm } from "@/components/auth/sign-in-form";
 
-export default function SignInPage() {
+// A server component, so the Google button appears only when the server really has credentials.
+// A button that leads nowhere is worse than no button.
+//
+// Rendered per request, not prerendered at build time: otherwise whether Google is configured
+// would be frozen into the page when it was built, and adding the credentials later would
+// change nothing until the next build — which looks exactly like the feature being broken.
+export const dynamic = "force-dynamic";
+export default function Page() {
+  const google = Boolean(googleCredentials(env));
   return (
     <Suspense>
-      <SignInForm />
+      <SignInForm google={google} />
     </Suspense>
-  );
-}
-
-function SignInForm() {
-  const router = useRouter();
-  const params = useSearchParams();
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
-  const reset = params.get("reset") === "1";
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    setPending(true);
-    setError(null);
-    const { error } = await authClient.signIn.email({
-      email: String(form.get("email") ?? "").trim(),
-      password: String(form.get("password") ?? ""),
-    });
-    setPending(false);
-    if (error) {
-      // Same message for unknown email and wrong password, so accounts can't be probed.
-      setError("That email and password don't match an account.");
-      return;
-    }
-    router.push("/home");
-    router.refresh();
-  }
-
-  return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      <AuthHeading sticker="Radar check-in" title="Sign in to your radar" subtitle="Your personalised AI/ML feed, saved opportunities and deadline reminders." />
-      {reset ? <Alert tone="success">Password changed. Log in with your new password.</Alert> : null}
-      {error ? <Alert>{error}</Alert> : null}
-      <Field id="email" label="Email">
-        <Input id="email" name="email" type="email" autoComplete="email" required placeholder="you@university.edu" />
-      </Field>
-      <div className="flex flex-col gap-1.5">
-        <div className="flex items-center justify-between">
-          <label htmlFor="password" className="text-label-md font-medium">
-            Password
-          </label>
-          <Link href="/forgot-password" className="text-label-md text-primary hover:underline">
-            Forgot password?
-          </Link>
-        </div>
-        <PasswordInput id="password" name="password" autoComplete="current-password" required placeholder="Enter your password" />
-      </div>
-      <Button type="submit" variant="solid" size="lg" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
-      </Button>
-      <p className="border-t border-outline-variant pt-5 text-center text-body-md text-on-surface-variant">
-        New to AI Opportunity Radar?{" "}
-        <Link href="/sign-up" className="font-semibold text-primary hover:underline">
-          Create an account
-        </Link>
-      </p>
-    </form>
   );
 }

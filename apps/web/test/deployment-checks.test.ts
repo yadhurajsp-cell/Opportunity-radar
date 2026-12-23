@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deploymentOrigins, deploymentProblems, isOnThisMachine } from "@/lib/deployment-checks";
+import { deploymentOrigins, deploymentProblems, googleCredentials, isOnThisMachine } from "@/lib/deployment-checks";
 
 const SOUND = {
   NODE_ENV: "production",
@@ -74,5 +74,29 @@ describe("deployment origins", () => {
     expect(deploymentOrigins({ VERCEL_URL: "https://a.vercel.app", VERCEL_PROJECT_PRODUCTION_URL: "a.vercel.app" })).toEqual([
       "https://a.vercel.app",
     ]);
+  });
+});
+
+describe("google sign-in configuration", () => {
+  it("is on only when both halves are present, and an empty value counts as absent", () => {
+    expect(googleCredentials({ GOOGLE_CLIENT_ID: "id.apps.googleusercontent.com", GOOGLE_CLIENT_SECRET: "s" })).toEqual({
+      clientId: "id.apps.googleusercontent.com",
+      clientSecret: "s",
+    });
+    expect(googleCredentials({})).toBeUndefined();
+    expect(googleCredentials({ GOOGLE_CLIENT_ID: "id" })).toBeUndefined();
+    expect(googleCredentials({ GOOGLE_CLIENT_SECRET: "s" })).toBeUndefined();
+    // A platform that passes an unset variable through as "" must not switch the button on.
+    expect(googleCredentials({ GOOGLE_CLIENT_ID: "", GOOGLE_CLIENT_SECRET: "" })).toBeUndefined();
+    expect(googleCredentials({ GOOGLE_CLIENT_ID: "  ", GOOGLE_CLIENT_SECRET: "s" })).toBeUndefined();
+  });
+
+  it("refuses to deploy with only half of it set", () => {
+    const half = { ...SOUND, GOOGLE_CLIENT_ID: "id.apps.googleusercontent.com" };
+    expect(deploymentProblems(half)[0]).toMatch(/needs both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.*only the id/);
+    expect(deploymentProblems({ ...SOUND, GOOGLE_CLIENT_SECRET: "s" })[0]).toMatch(/only the secret/);
+    // Both, or neither, is fine.
+    expect(deploymentProblems({ ...SOUND, GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "s" })).toEqual([]);
+    expect(deploymentProblems(SOUND)).toEqual([]);
   });
 });

@@ -9,7 +9,26 @@
  * the browser tests. What these protect against is a real host, which is what "not localhost"
  * means here.
  */
-export interface DeploymentEnv {
+export interface GoogleEnv {
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+}
+
+/**
+ * Google sign-in is on only when both halves are present.
+ *
+ * An empty value counts as absent: a platform that passes an unset variable through as "" would
+ * otherwise switch the button on with no credentials behind it, and every attempt would fail
+ * after the person had already left for Google.
+ */
+export function googleCredentials(env: GoogleEnv): { clientId: string; clientSecret: string } | undefined {
+  const clientId = env.GOOGLE_CLIENT_ID?.trim();
+  const clientSecret = env.GOOGLE_CLIENT_SECRET?.trim();
+  if (!clientId || !clientSecret) return undefined;
+  return { clientId, clientSecret };
+}
+
+export interface DeploymentEnv extends GoogleEnv {
   NODE_ENV: string;
   BETTER_AUTH_URL: string;
   BETTER_AUTH_SECRET: string;
@@ -51,6 +70,15 @@ export function deploymentProblems(env: DeploymentEnv): string[] {
   }
   if (deployed && env.AUTH_SIGNUP_LIMIT_PER_MINUTE > 20) {
     problems.push("AUTH_SIGNUP_LIMIT_PER_MINUTE is raised for browser tests. Remove it before deploying.");
+  }
+  // Half-configured Google sign-in is worse than none: the button appears and then fails after
+  // the person has already been sent to Google.
+  const id = env.GOOGLE_CLIENT_ID?.trim();
+  const secret = env.GOOGLE_CLIENT_SECRET?.trim();
+  if (Boolean(id) !== Boolean(secret)) {
+    problems.push(
+      `Google sign-in needs both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET; only ${id ? "the id" : "the secret"} is set. Set the other, or remove both.`,
+    );
   }
   return problems;
 }

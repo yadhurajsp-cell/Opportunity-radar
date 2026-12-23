@@ -90,6 +90,15 @@ What keeps the inline risk low meanwhile is that nothing in this app ever turns 
 HTML. Revisit when Next applies the nonce to prerendered pages, or make the auth pages dynamic and
 measure the cost.
 
+## Google sign-in
+
+Off unless `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are both set; half a configuration stops
+a deployed site from starting rather than showing a button that fails. Account linking is enabled
+for Google alone, on the grounds that Google verifies the email address it reports. No other
+provider is trusted for linking, because a provider that lets a user claim any address would let
+someone take over an existing account by claiming its owner's email. The client secret is read on
+the server only and never reaches the browser.
+
 ## Known gaps, in plain words
 
 - **Inline scripts are allowed by the CSP**, as above.
@@ -101,6 +110,7 @@ measure the cost.
 - **Rate limiting is in the app, not in front of it.** A deployment should also have limits at the
   proxy or CDN, which this project does not configure.
 - **No automated dependency scanning** is wired into the project. Run `pnpm audit` before deploying.
-- **Email is not verified at sign-up.** Anyone can register with an address they don't own. It
+- **Email is not verified at sign-up** for email-and-password accounts (Google accounts arrive
+  verified by Google). Anyone can register with an address they don't own. It
   matters less here because an account holds only preferences, but it is a gap.
 - **This review was done by reading the code and testing behaviour, not by a third party.**

@@ -14,6 +14,9 @@ const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   // Optional on a laptop, where emails print to the console. Required on a deployed site.
   SMTP_URL: z.string().optional(),
+  // Google sign-in. Both or neither: one alone is a half-finished setup, so it is rejected below.
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
 });
 
 const parsed = schema.parse(process.env);

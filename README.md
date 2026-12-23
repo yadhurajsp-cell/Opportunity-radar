@@ -251,6 +251,48 @@ docs/design/       Your Stitch design (Signal Grid) and screen mock-ups, the UI 
 
 More detail is in `ARCHITECTURE.md`. Source access decisions are in `SOURCE_STATUS.md`.
 
+## Signing in with Google
+
+Off until you add credentials. With them, a "Continue with Google" button appears above the email
+form on sign-in and sign-up; without them it is not rendered at all, so there is never a button
+that leads nowhere.
+
+**1. Google Cloud Console** (console.cloud.google.com) → create a project, then
+**APIs & Services → OAuth consent screen**. Choose **External**, fill in the app name, your
+support email and a developer email. While it stays in **Testing** only addresses you list under
+**Test users** can sign in — fine for yourself; publish it when you want anyone to.
+
+**2. APIs & Services → Credentials → Create credentials → OAuth client ID**, type **Web
+application**. Add these exactly:
+
+| Field | Value |
+| --- | --- |
+| Authorised JavaScript origins | `https://your-site.vercel.app` |
+| Authorised redirect URI | `https://your-site.vercel.app/api/auth/callback/google` |
+
+For local development add `http://localhost:3000` and
+`http://localhost:3000/api/auth/callback/google` as well. The redirect URI must match
+character for character — a trailing slash or `http` instead of `https` gets it rejected.
+
+**3. Set both variables** in Vercel (and in `.env` locally):
+
+```
+GOOGLE_CLIENT_ID=....apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=....
+```
+
+Redeploy. Setting only one of the two stops a deployed site from starting, on purpose: a button
+that appears and then fails after the person has already been sent to Google is worse than no
+button.
+
+**Existing accounts are linked, not duplicated.** Someone who signed up with a password and later
+uses Google with the same address gets their own account back, because Google verifies the
+address itself. A provider that did not verify addresses is not trusted for this, since anyone
+able to claim an address could walk into the account.
+
+Google users arrive with no preferences set, so Home invites them to finish setup, exactly as it
+does after an email sign-up.
+
 ## Admin
 
 Admins see an extra **Admin** link in the sidebar, with two pages:

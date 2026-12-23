@@ -192,3 +192,14 @@ test("the sources page is honest about what is collected and what is not", async
   await expect(page.getByText(/Terms of Service section 4 forbid automated access/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Hack2Skill" })).toBeVisible();
 });
+
+test("the Google button appears only when the server has credentials for it", async ({ page }) => {
+  // This run has no GOOGLE_CLIENT_ID, so there must be no button leading nowhere.
+  await page.goto("/sign-in");
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+
+  await page.goto("/sign-up");
+  await expect(page.getByRole("button", { name: "Sign up with Google" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Create account" })).toBeVisible();
+});

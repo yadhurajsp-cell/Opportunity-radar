@@ -18,6 +18,8 @@ export function createAuth(opts: {
   signUpPerMinute?: number;
   /** Extra addresses this site is legitimately reached at, besides baseURL. */
   extraOrigins?: string[];
+  /** Google sign-in, when the project has OAuth credentials. Omit it and only email works. */
+  google?: { clientId: string; clientSecret: string };
 }) {
   return betterAuth({
     secret: opts.secret,
@@ -50,6 +52,23 @@ export function createAuth(opts: {
         });
       },
     },
+    ...(opts.google
+      ? {
+          socialProviders: {
+            google: { clientId: opts.google.clientId, clientSecret: opts.google.clientSecret },
+          },
+          account: {
+            accountLinking: {
+              // Someone who signed up with a password and later uses Google with the same
+              // address gets their existing account, not a second one. Google is trusted for
+              // this because it verifies the address itself; without that, anyone who could
+              // make a provider say "this is their email" could walk into the account.
+              enabled: true,
+              trustedProviders: ["google" as const],
+            },
+          },
+        }
+      : {}),
     user: {
       additionalFields: {
         // Never settable by the person signing up; admins are promoted in the database.
